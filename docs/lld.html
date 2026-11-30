@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef"><title>Bloom · Low-level design</title>
+  <style>
+    :root{--ink:#20352f;--muted:#6d7a73;--line:#e4e8e1;--paper:#fffefa;--canvas:#f5f4ef;--green:#2f725d;--soft:#e8f2eb;--lav:#f0ecf7;--amber:#f7f0dc;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--canvas)}a{color:var(--green)}.wrap{max-width:1100px;margin:auto;padding:26px 20px 50px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}.brand{font-weight:750}.nav{display:flex;flex-wrap:wrap;gap:7px}.nav a{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:11px;text-decoration:none}
+    .label{color:var(--green);font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}h1{margin:8px 0;font-size:clamp(30px,5vw,46px);letter-spacing:-1.6px}h2{margin:0 0 8px;font-size:18px}h3{margin:0 0 7px;font-size:13px}
+    p{margin:7px 0;color:var(--muted);font-size:12px;line-height:1.6}.intro{max-width:780px;margin-bottom:22px}.section{margin-top:15px;padding:19px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.card{padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff}.card p{font-size:10px}
+    .step{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.step:first-of-type{border-top:0}.n{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;color:#655782;background:var(--lav);font-size:11px;font-weight:800}
+    table{width:100%;border-collapse:collapse;font-size:10px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--green)}
+    code{padding:2px 4px;border-radius:4px;background:#f2f3ee;font-size:10px}pre{overflow:auto;padding:13px;border-radius:11px;background:#263a32;color:#eff8f0;font-size:10px;line-height:1.6}
+    .callout{margin-top:10px;padding:12px;border-left:3px solid var(--green);border-radius:8px;background:#f4f8f3;color:#52635a;font-size:10px;line-height:1.55}.caution{border-color:#bd6d4d;background:#fff7f2}
+    footer{margin-top:17px;color:#859087;font-size:9px;line-height:1.6}
+    @media(max-width:700px){.wrap{padding:16px 12px}.grid{grid-template-columns:1fr}.section{padding:14px}header{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body><main class="wrap">
+  <header><div class="brand">✿ Bloom · LLD</div><nav class="nav" aria-label="Documentation"><a href="hld.html">HLD</a><a href="references.html">References</a><a href="../pregnancy-care-app.html">Prototype</a><a href="../README.md">README</a></nav></header>
+  <section class="intro"><div class="label">Low-level design · Proposed</div><h1>Implementation boundaries<br>and core workflows.</h1><p>Suggested contracts and data responsibilities for a future MVP. These are engineering design examples, not clinical rules or a deployed API.</p></section>
+  <section class="section"><h2>Technology and module layout</h2><div class="grid">
+    <article class="card"><h3>Flutter patient client</h3><p>Feature modules: tracker, appointments, daily care, mood support, wallet, assistant, emergency. Shared core owns routing, auth, API client, secure storage, and locale resources.</p></article>
+    <article class="card"><h3>Next.js care portal</h3><p>Feature modules: queue, appointments, patients, records, messaging, care plans, audit. Access is driven by server-side role and assignment scopes.</p></article>
+    <article class="card"><h3>NestJS modular API</h3><p>Modules own controllers, DTO validation, services, repositories, authorization policies, migrations and audit events. Start in one deployable application.</p></article>
+  </div></section>
+  <section class="section"><h2>Data model outline</h2><table><thead><tr><th>Entity</th><th>Core relationships / fields</th><th>Protection</th></tr></thead><tbody>
+    <tr><td>User / RoleMembership</td><td>Identity-provider subject, locale; organization, role, scope, validity.</td><td>Role-scoped access; no direct client DB.</td></tr>
+    <tr><td>PregnancyEpisode</td><td>Patient, lifecycle status, clinician-confirmed dating method/date, plurality.</td><td>Highly sensitive; patient-controlled sharing.</td></tr>
+    <tr><td>ConsentRecord</td><td>Patient, purpose, recipient/scope, status, version, timestamps.</td><td>Check current consent before access/share.</td></tr>
+    <tr><td>Appointment / CareRequest</td><td>Patient, provider/clinic, slot, channel, status; assigned queue, timestamps.</td><td>Idempotent writes; audited state changes.</td></tr>
+    <tr><td>CarePlan / MeasurementEntry</td><td>Author, version, effective period; value, unit, source, plan reference.</td><td>Clinician-authored plans; readings labeled patient-entered unless verified.</td></tr>
+    <tr><td>MoodCheckIn</td><td>Patient, optional response, sharing choice, created-at.</td><td>Highly sensitive; private by default and non-diagnostic.</td></tr>
+    <tr><td>Document / Message</td><td>Owner/conversation, opaque object key, type, status, access grants.</td><td>Private storage; short-lived access; malware scan; audit.</td></tr>
+    <tr><td>KnowledgeSource / Chunk</td><td>Source/version, region, language, reviewer, license, review date, embedding.</td><td>Only approved content enters retrieval; provenance kept.</td></tr>
+    <tr><td>AuditEvent</td><td>Actor, action, resource, purpose, timestamp, correlation ID.</td><td>Append-oriented; redact sensitive message/document content.</td></tr>
+  </tbody></table></section>
+  <section class="section"><h2>API patterns</h2><p>Base path <code>/v1</code>; ISO-8601 UTC timestamps; explicit clinic timezone for availability; stable error codes; server-side validation; pagination; <code>Idempotency-Key</code> on state-changing retries.</p><pre>POST /v1/appointments/availability/search
+POST /v1/appointments
+POST /v1/care-requests
+GET  /v1/care-team/queue
+POST /v1/files/upload-intents
+POST /v1/assistant/sessions/{id}/messages
+GET  /v1/visits/{id}/summary</pre><p>Publish an OpenAPI contract before generating the Dart and TypeScript clients.</p></section>
+  <section class="section"><h2>Critical workflows</h2>
+    <div class="step"><span class="n">1</span><div><h3>Reserve appointment safely</h3><p>Search clinic slots → submit with idempotency key → server rechecks availability and reserves in a transaction → explicit confirmed/pending/failure response → async reminder and delivery state.</p></div></div>
+    <div class="step"><span class="n">2</span><div><h3>Upload and review records</h3><p>Authorize purpose → short-lived upload URL → quarantine and scan → optional OCR draft marked unverified → patient corrects/confirms → share with assigned staff if consent allows → audited visit export.</p></div></div>
+    <div class="step"><span class="n">3</span><div><h3>Answer routine AI question</h3><p>Safety route first → retrieve approved, current, region/language-matched passages → constrained response → validate citations and policy → return answer or abstain and offer human follow-up.</p></div></div>
+    <div class="callout caution"><strong>Never route an urgent concern through routine RAG or an unstaffed queue.</strong> Locally approved clinical pathways and operational ownership are required before launch.</div>
+  </section>
+  <section class="section"><h2>Testing and operations</h2><div class="grid">
+    <article class="card"><h3>Unit + integration</h3><p>Authorization, consent, appointment transitions, idempotency, citation validation, storage permissions, provider retries.</p></article>
+    <article class="card"><h3>End-to-end</h3><p>Synthetic-data booking, reschedule, request handoff, upload/review/export, offline state, deletion and notification outcomes.</p></article>
+    <article class="card"><h3>Safety + reliability</h3><p>Multilingual AI evaluation, red-flag scenarios, accessibility, load/backup tests, low-bandwidth behavior, staff-runbook simulations.</p></article>
+  </div><p>Keep raw prompts, mood responses, and document text out of general logs. Monitor outcomes and failures using minimized, access-controlled telemetry.</p></section>
+  <footer>Companion Markdown: <a href="lld.md">lld.md</a>. See <a href="clinical-safety.md">clinical-safety.md</a> and <a href="references.html">references</a>. Concept only; not production-ready or a clinical protocol.</footer>
+</main></body></html>
