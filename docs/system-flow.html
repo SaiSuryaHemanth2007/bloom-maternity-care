@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef"><title>Bloom · Whole-app flow</title>
+  <style>
+    :root{--ink:#20352f;--muted:#6d7a73;--line:#e4e8e1;--paper:#fffefa;--canvas:#f5f4ef;--green:#2f725d;--soft:#e8f2eb;--lav:#f0ecf7;--amber:#f7f0dc;--peach:#fff3ec;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--canvas)}a{color:var(--green)}.wrap{max-width:1180px;margin:auto;padding:26px 20px 50px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}.brand{font-weight:750}.nav{display:flex;flex-wrap:wrap;gap:7px}.nav a{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:11px;text-decoration:none}
+    .label{color:var(--green);font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}h1{margin:8px 0;font-size:clamp(30px,5vw,47px);letter-spacing:-1.7px}h2{margin:0 0 7px;font-size:18px}h3{margin:0 0 6px;font-size:13px}
+    p{margin:6px 0;color:var(--muted);font-size:11px;line-height:1.55}.intro{max-width:820px;margin-bottom:20px}.section{margin-top:15px;padding:19px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.section-head{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:14px}
+    .tag{display:inline-block;padding:6px 9px;border-radius:20px;background:var(--soft);color:var(--green);font-size:9px;font-weight:750}.tag.amber{background:var(--amber);color:#816b2e}
+    .platforms{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}.panel.patient{background:#f4f8f2}.panel.staff{background:#f6f3fa}
+    .devices{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.device{padding:5px 7px;border-radius:8px;background:#fff;border:1px solid #e6e9e2;font-size:9px;font-weight:650}
+    .arrow-down{text-align:center;color:#8da394;font-size:20px;line-height:1.5}
+    .box{padding:12px;border:1px solid #dfe8df;border-radius:12px;background:#f4f8f2;text-align:center}.box strong{display:block;font-size:11px}.box small{display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.4}
+    .authrow{display:grid;grid-template-columns:1fr 44px 1.15fr 44px 1fr;gap:8px;align-items:center}.auth{padding:11px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center;font-size:10px;line-height:1.45}.arr{text-align:center;color:var(--green);font-size:18px}
+    .backend{padding:14px;border:1px solid #dce8df;border-radius:15px;background:#f0f7f1}.modules{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}.module{min-height:77px;padding:10px;border-radius:10px;background:#fff;border:1px solid #e4e9e2}.module strong{display:block;font-size:10px}.module small{display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.4}
+    .storage{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}.store{padding:10px;border-radius:10px;background:#fff;text-align:center}.store strong{font-size:9px}.store small{display:block;margin-top:3px;color:var(--muted);font-size:8px}
+    .integration{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.integration .box{background:#faf9f4;border-style:dashed}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.flowcard{padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff}.steps{display:grid;gap:5px;margin-top:9px}.step{display:grid;grid-template-columns:23px 1fr;gap:7px;align-items:start;font-size:10px;color:#59685f;line-height:1.45}.num{display:grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--soft);color:var(--green);font-size:9px;font-weight:800}
+    .alert{margin-top:9px;padding:11px;border-left:3px solid #bd6d4d;border-radius:8px;background:var(--peach);color:#704d42;font-size:10px;line-height:1.55}
+    .legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.legend span{padding:6px 8px;border-radius:8px;background:#f2f3ee;color:#617168;font-size:9px}
+    footer{margin-top:18px;color:#859087;font-size:9px;line-height:1.6}
+    @media(max-width:780px){.wrap{padding:16px 12px}.platforms,.grid{grid-template-columns:1fr}.authrow{grid-template-columns:1fr}.arr{transform:rotate(90deg)}.modules{grid-template-columns:repeat(2,1fr)}.storage,.integration{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}.section{padding:14px}}
+  </style>
+</head>
+<body><main class="wrap">
+  <header><div class="brand">✿ Bloom · Whole-app map</div><nav class="nav" aria-label="Documentation"><a href="hld.html">HLD</a><a href="lld.html">LLD</a><a href="references.html">References</a><a href="../pregnancy-care-app.html">Prototype</a></nav></header>
+  <section class="intro"><div class="label">Cross-platform + connected care</div><h1>How the whole app works</h1><p>Learn the path from sign-in, through patient and care-team features, to APIs, hospitals, and local help numbers. This is a proposed design—not a live service.</p><span class="tag amber">Design state: no real app services are connected</span></section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>1 · Two user experiences, one platform</h2><p>The patient app shares one Flutter codebase across mobile and web; staff use a separate responsive portal.</p></div><span class="tag">Cross-platform</span></div>
+    <div class="platforms">
+      <article class="panel patient"><div class="label">Patient app · Flutter</div><h3>One patient product, multiple targets</h3><p>Shared app logic and API contract, with layouts adapted to screen size and native capabilities.</p><div class="devices"><span class="device">Android</span><span class="device">iOS</span><span class="device">Web</span><span class="device">Tablet layouts</span></div></article>
+      <article class="panel staff"><div class="label">Care-team portal · Next.js</div><h3>Separate role-specific workspace</h3><p>For assigned nurses, clinicians, and coordinators. Designed for web/tablet workflows and staff-only access.</p><div class="devices"><span class="device">Web</span><span class="device">Tablet</span><span class="device">Desktop</span><span class="device">Staff roles only</span></div></article>
+    </div>
+    <div class="arrow-down">↓</div>
+    <div class="box"><strong>Same versioned API contract · HTTPS</strong><small>Neither client connects directly to the database, AI provider, file bucket, or hospital system.</small></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>2 · Login and permissions</h2><p>Login proves the account; Bloom's API still checks what that account may access for every request.</p></div></div>
+    <div class="authrow">
+      <div class="auth"><strong>Patient or staff</strong><br>Opens the correct app</div><div class="arr">→</div>
+      <div class="auth"><strong>Identity provider · OIDC</strong><br>Patient sign-in method; staff MFA and managed onboarding</div><div class="arr">→</div>
+      <div class="auth"><strong>Bloom API authorization</strong><br>Validates token, role, organization, patient assignment, consent, and record ownership</div>
+    </div>
+    <div class="arrow-down">↓</div><div class="box"><strong>Only authorized data is returned</strong><small>Patient sees own care workspace; staff see only assigned work within their permissions. Selecting “care team” in the UI does not create staff access.</small></div>
+    <div class="legend"><span>Short-lived token</span><span>Server-side role check</span><span>Consent + assignment</span><span>Sensitive access audited</span></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>3 · API and data services</h2><p>Start with one modular backend; separate service modules keep the design understandable and testable.</p></div></div>
+    <div class="backend"><div class="label">NestJS API · modular monolith</div><div class="modules">
+      <div class="module"><strong>Identity & consent</strong><small>Login claims, roles, patient sharing choices</small></div>
+      <div class="module"><strong>Pregnancy & care</strong><small>Profile, timeline, care plans, optional logs</small></div>
+      <div class="module"><strong>Appointments</strong><small>Clinic availability, booking, requests, reminders</small></div>
+      <div class="module"><strong>Records & messages</strong><small>Patient-authorized documents and conversations</small></div>
+      <div class="module"><strong>AI gateway</strong><small>Safety route, approved RAG, citations, handoff</small></div>
+    </div><div class="storage">
+      <div class="store"><strong>PostgreSQL</strong><small>Accounts, consent, bookings, plans, audit</small></div>
+      <div class="store"><strong>Private object storage</strong><small>Encrypted documents, short-lived access</small></div>
+      <div class="store"><strong>Job queue</strong><small>Reminders, retries, scanning and deletion tasks</small></div>
+      <div class="store"><strong>Approved knowledge index</strong><small>Versioned, reviewed sources for RAG</small></div>
+    </div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>4 · How the main journeys work</h2><p>These are service flows; each needs backend state, clear status, and a responsible human team where applicable.</p></div></div>
+    <div class="grid">
+      <article class="flowcard"><h3>Book a checkup</h3><div class="steps"><div class="step"><span class="num">1</span><span>Patient searches clinic-maintained available slots.</span></div><div class="step"><span class="num">2</span><span>API rechecks and reserves a slot transactionally.</span></div><div class="step"><span class="num">3</span><span>Patient sees confirmed, pending, or failed; then notification is sent.</span></div><div class="step"><span class="num">4</span><span>Care team sees assigned booking and manages schedule changes.</span></div></div><div class="alert">Never guarantee no wait. Urgent cases may affect clinic schedules.</div></article>
+      <article class="flowcard"><h3>Request a nurse / video call</h3><div class="steps"><div class="step"><span class="num">1</span><span>Patient sends a non-urgent request and sees staffed hours.</span></div><div class="step"><span class="num">2</span><span>API stores it and routes it to the correct authorized queue.</span></div><div class="step"><span class="num">3</span><span>Staff accepts, replies, or offers a call/video slot.</span></div><div class="step"><span class="num">4</span><span>Patient receives status; unresolved requests escalate by local policy.</span></div></div><div class="alert">A routine queue is not an emergency service. Define owners and response times before launch.</div></article>
+      <article class="flowcard"><h3>Ask the AI assistant</h3><div class="steps"><div class="step"><span class="num">1</span><span>Question reaches backend AI gateway, not the model directly from the app.</span></div><div class="step"><span class="num">2</span><span>Safety routing happens before RAG or free-form answer generation.</span></div><div class="step"><span class="num">3</span><span>Routine questions retrieve approved, current, local-language sources.</span></div><div class="step"><span class="num">4</span><span>Validated answer shows citations; uncertainty offers human help.</span></div></div><div class="alert">AI does not diagnose, prescribe, set alert thresholds, or replace urgent care.</div></article>
+      <article class="flowcard"><h3>Use the health wallet</h3><div class="steps"><div class="step"><span class="num">1</span><span>Patient chooses a report and purpose for upload/share.</span></div><div class="step"><span class="num">2</span><span>Private upload is scanned; OCR, if used, is an unverified draft.</span></div><div class="step"><span class="num">3</span><span>Patient reviews details and approves any care-team sharing.</span></div><div class="step"><span class="num">4</span><span>Staff access and exports are scoped and audited.</span></div></div><div class="alert">Start with upload/export. Never claim hospital sync until an external system confirms it.</div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>5 · Hospitals, labs, and helplines</h2><p>Integrations are optional partnerships, not automatic features of installing the app.</p></div></div>
+    <div class="integration">
+      <div class="box"><strong>MVP: wallet + summary</strong><small>Patient uploads and chooses what to share; clinic can use a reviewed summary.</small></div>
+      <div class="box"><strong>Partner / hospital API</strong><small>Requires supported interface, agreement, identity matching, consent, testing, and support.</small></div>
+      <div class="box"><strong>India: ABDM / FHIR</strong><small>Evaluate the <a href="https://nrces.in/ndhm/fhir/r4/index.html">current ABDM FHIR Implementation Guide</a> and conformance requirements.</small></div>
+      <div class="box"><strong>Fallback always visible</strong><small>Manual upload/export and clear sync-failure status when integration is absent or down.</small></div>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <article class="flowcard"><h3>Verified local contact directory</h3><p>Store country/region, service type, dial number, official source, owner, verification date, language, and next review. Cache verified essentials for offline access.</p><div class="steps"><div class="step"><span class="num">→</span><span>User taps contact → app opens device dialer (`tel:`).</span></div><div class="step"><span class="num">!</span><span>App can say “dialer opened,” not “help dispatched” or “call connected.” Ask separately before sharing location.</span></div></div></article>
+      <article class="flowcard"><h3>India examples · verify before release</h3><p><strong><a href="https://www.112.gov.in/">112</a>:</strong> Government ERSS emergency number.<br><strong><a href="https://pib.gov.in/PressReleseDetailm.aspx?PRID=2321522&amp;lang=1&amp;reg=1">14416</a>:</strong> Tele-MANAS mental-health support—not emergency dispatch.<br><strong>108:</strong> Include only after confirming coverage and behavior for the target state/region.</p><p>Numbers and service availability can change; assign a named owner to reverify the directory.</p></article>
+    </div>
+    <div class="alert">The app is not an ambulance or dispatch system. It cannot guarantee that a number connects, a line is staffed, or help arrives. Emergency guidance must be locally reviewed and independent of the AI.</div>
+  </section>
+
+  <section class="section"><h2>6 · Build order</h2><div class="grid">
+    <article class="flowcard"><h3>Foundation</h3><p>Flutter targets, adaptive screens, OIDC login, roles, consent, API, appointment booking, care-team queue.</p></article>
+    <article class="flowcard"><h3>Care workflows</h3><p>Private wallet, reviewed visit export, reminders, local verified contacts, message/video providers, offline essentials.</p></article>
+    <article class="flowcard"><h3>Governed intelligence</h3><p>Approved content, multilingual RAG, mood support, condition logs only with clinician-approved workflows and operations.</p></article>
+  </div></section>
+  <footer>Detailed source: <a href="system-flow.md">system-flow.md</a> · Also see <a href="hld.html">HLD</a>, <a href="lld.html">LLD</a>, <a href="references.html">references</a>, and <a href="clinical-safety.md">clinical safety requirements</a>.</footer>
+</main></body></html>

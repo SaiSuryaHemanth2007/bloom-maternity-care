@@ -55,6 +55,17 @@ The backend modules own their policies and persistence access. Controllers valid
 - Paginate queue and history endpoints; never return a full patient record by default.
 - Validate all DTOs on the server. Avoid putting sensitive values into URLs, analytics, or exception messages.
 
+## 2.1 Login and role authorization flow
+
+1. Patient app or staff portal starts the configured OIDC authorization flow; use Authorization Code with PKCE for public clients.
+2. The identity provider authenticates the account. Patient sign-in methods are selected for the launch market; staff accounts require MFA and managed onboarding.
+3. The client stores tokens only using platform-appropriate secure storage and calls the API over TLS.
+4. The API validates issuer, signature, audience, expiry, and session status. It then loads current role memberships and organization/patient assignment from the server.
+5. Each operation checks resource ownership, care-team assignment, consent scope, and action policy; access is audited.
+6. The portal routes to staff features only when the server confirms the account's active staff role. Client-side role flags are not trusted.
+
+Do not use a patient-entered email address, a client-selected role, or an unverified invitation as proof of care-team identity.
+
 ### Example routes (proposed)
 
 | Method and route | Purpose |
@@ -176,6 +187,26 @@ The route values and schemas must be validated against reviewed safety policy be
 - No raw prompt, mood response, or uploaded-document contents in general-purpose logs.
 - Retry transient provider errors with backoff and idempotency; expose failure or pending state instead of claiming success.
 - Provide operational dashboards and a documented incident response process before pilot.
+
+## 9.1 Hospital and helpline integration adapters
+
+### Hospital / lab systems
+
+- MVP: patient uploads or imports a document into the private wallet; staff can return a reviewed summary with permission.
+- Later: implement a provider-specific adapter or conformant health-data exchange integration only after partner agreement and security review.
+- For ABDM, use the currently published ABDM FHIR implementation guide, consent and onboarding flow, and validation rules; do not assume base FHIR alone is sufficient.
+- Normalize external records into a provenance-preserving representation. Keep source organization, identifier, timestamp, and import status.
+- If an integration is unavailable or fails, show the error and retain the patient-controlled upload/export route.
+
+### Emergency / support numbers
+
+- Store number entries as managed configuration: country/region, service type, display name, dial string, language, official source URL, verified-by, verified-at, and review-due-at.
+- Require a user tap to launch a native `tel:` action; report “opened dialer,” not “call connected.”
+- Cache only currently verified essential entries for offline use. Remove or mark stale entries when their review date expires.
+- Ask for permission before sharing location or a summary. Prefer direct user-controlled sharing; do not silently transmit location.
+- Verify numbers and service scope with local authorities before release. India examples from official sources: 112 (ERSS) and 14416 (Tele-MANAS). 108 should be listed only after confirming current coverage and behavior for the selected state/region.
+
+The app is not an emergency dispatch system. It cannot guarantee that a call connects, a line is staffed, or a response arrives.
 
 ## 10. Test plan
 

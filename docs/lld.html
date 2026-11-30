@@ -19,7 +19,7 @@
   </style>
 </head>
 <body><main class="wrap">
-  <header><div class="brand">✿ Bloom · LLD</div><nav class="nav" aria-label="Documentation"><a href="hld.html">HLD</a><a href="references.html">References</a><a href="../pregnancy-care-app.html">Prototype</a><a href="../README.md">README</a></nav></header>
+  <header><div class="brand">✿ Bloom · LLD</div><nav class="nav" aria-label="Documentation"><a href="system-flow.html">Whole-app flow</a><a href="hld.html">HLD</a><a href="references.html">References</a><a href="../pregnancy-care-app.html">Prototype</a><a href="../README.md">README</a></nav></header>
   <section class="intro"><div class="label">Low-level design · Proposed</div><h1>Implementation boundaries<br>and core workflows.</h1><p>Suggested contracts and data responsibilities for a future MVP. These are engineering design examples, not clinical rules or a deployed API.</p></section>
   <section class="section"><h2>Technology and module layout</h2><div class="grid">
     <article class="card"><h3>Flutter patient client</h3><p>Feature modules: tracker, appointments, daily care, mood support, wallet, assistant, emergency. Shared core owns routing, auth, API client, secure storage, and locale resources.</p></article>
@@ -55,5 +55,5 @@ GET  /v1/visits/{id}/summary</pre><p>Publish an OpenAPI contract before generati
     <article class="card"><h3>End-to-end</h3><p>Synthetic-data booking, reschedule, request handoff, upload/review/export, offline state, deletion and notification outcomes.</p></article>
     <article class="card"><h3>Safety + reliability</h3><p>Multilingual AI evaluation, red-flag scenarios, accessibility, load/backup tests, low-bandwidth behavior, staff-runbook simulations.</p></article>
   </div><p>Keep raw prompts, mood responses, and document text out of general logs. Monitor outcomes and failures using minimized, access-controlled telemetry.</p></section>
-  <footer>Companion Markdown: <a href="lld.md">lld.md</a>. See <a href="clinical-safety.md">clinical-safety.md</a> and <a href="references.html">references</a>. Concept only; not production-ready or a clinical protocol.</footer>
+  <footer>Companion Markdown: <a href="lld.md">lld.md</a>. See the <a href="system-flow.html">end-to-end flow</a>, <a href="clinical-safety.md">clinical-safety.md</a>, and <a href="references.html">references</a>. Concept only; not production-ready or a clinical protocol.</footer>
 </main></body></html>

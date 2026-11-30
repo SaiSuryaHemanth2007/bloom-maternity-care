@@ -8,10 +8,10 @@ Bloom is a concept for a multilingual pregnancy and postpartum care companion wi
 
 - `pregnancy-care-app.html` — responsive, clickable UI concept for patients and care teams.
 - `pregnancy-care-architecture.html` — proposed system architecture and phased delivery plan.
-- `docs/hld.html`, `docs/lld.html`, and `docs/references.html` — browser-readable views of the design and source register.
+- `docs/hld.html`, `docs/lld.html`, `docs/system-flow.html`, and `docs/references.html` — browser-readable design, workflow, and source views.
 - Starter documentation and app folders for a future Flutter patient app, Next.js care portal, and NestJS API.
 
-The Markdown sources are in [`docs/`](docs/README.md): [HLD](docs/hld.md), [LLD](docs/lld.md), [references](docs/references.md), [clinical safety](docs/clinical-safety.md), and [product scope](docs/product-scope.md).
+The Markdown sources are in [`docs/`](docs/README.md): [HLD](docs/hld.md), [LLD](docs/lld.md), [end-to-end flow](docs/system-flow.md), [references](docs/references.md), [clinical safety](docs/clinical-safety.md), and [product scope](docs/product-scope.md).
 
 ## Suggested repository structure
 

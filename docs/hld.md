@@ -13,7 +13,8 @@ Design a multilingual, cross-platform maternity and postpartum care service that
 
 ### Goals
 
-- Patient experience across Android, iOS, web, and tablet-sized layouts.
+- One Flutter patient client targeting Android, iOS, web, and tablet-sized layouts, with adaptive interfaces and shared product logic.
+- A separate responsive web portal for care-team users, with its own staff-only routes and workflows.
 - Separate role-based staff portal for nurses, clinicians, and authorized coordinators.
 - Appointment availability, booking, reminders, and transparent request status.
 - Patient-controlled pregnancy profile, care plan, document wallet, and visit summary.
@@ -32,25 +33,28 @@ Design a multilingual, cross-platform maternity and postpartum care service that
 
 ## 3. System context
 
-```text
- Patient (Android / iOS / Web)                Care team (Web / Tablet)
-              |                                         |
-              +---------------- HTTPS -----------------+
-                                |
-                    API Gateway / NestJS API
-      +------------------+-----+-------------------+----------------+
-      |                  |                         |                |
- Identity & consent   Care workflows          AI gateway       Audit
-      |             appointments, plans,          |                |
-      |             records, messages        safety → RAG         |
-      +------------------+-------------------------+----------------+
-                         |
-     PostgreSQL + private object storage + job queue
-                         |
-      Push/SMS · managed video · AI provider · optional ABDM/FHIR
+See the detailed visual flow in [`system-flow.html`](system-flow.html) and its source [`system-flow.md`](system-flow.md).
+
+```mermaid
+flowchart LR
+  P[Patient<br/>Android · iOS · Web · Tablet] --> FA[Flutter patient app]
+  C[Care team<br/>Web · Tablet] --> WP[Next.js staff portal]
+  FA -->|HTTPS · versioned API| API[NestJS modular API]
+  WP -->|HTTPS · versioned API| API
+  API --> AUTH[Identity · roles · consent]
+  API --> CARE[Pregnancy · appointments · requests · care plans]
+  API --> WALLET[Records · uploads · summaries]
+  API --> AI[AI gateway<br/>safety route → approved RAG]
+  API --> DB[(PostgreSQL)]
+  API --> OBJ[(Private object storage)]
+  API --> JOB[Background jobs]
+  JOB --> MSG[Push · SMS · email providers]
+  API --> VID[Managed video provider]
+  API --> HOSP[Hospital / lab adapters<br/>later, when supported]
+  FA --> TEL[Explicit phone-dialer handoff<br/>verified local contact directory]
 ```
 
-The backend is initially a modular monolith with clear module boundaries. External services are accessed through backend adapters. No provider secret is shipped to either client.
+The patient app is cross-platform; the staff portal is a separate responsive application optimized for staff workflows. Both share the API contract, authorization service, data model, and design principles. The backend starts as a modular monolith; external providers are accessed through backend adapters. No provider secret is shipped to either client.
 
 ## 4. User roles and trust boundaries
 
@@ -77,6 +81,10 @@ Role-based authorization is enforced server-side for every request. UI visibilit
 
 ## 6. Important workflows
 
+### Login and role routing
+
+The patient client and care-team portal redirect to an OpenID Connect (OIDC) identity provider. The patient uses the configured patient sign-in method; staff accounts require stronger authentication such as MFA. The client receives a short-lived access token through the supported secure flow. Every API request validates the token and then checks current server-side role, organization, patient assignment, consent, and resource ownership. The server returns only the data authorized for that request. A staff role is never granted merely because a user selects “care team” in the UI.
+
 ### Appointment booking
 
 The patient requests current availability; the API returns clinic-maintained slots and visit options. Booking is confirmed transactionally, with duplicate submission protection. The service sends confirmation only after persistence succeeds. Queue estimates are advisory and delays can occur.
@@ -92,6 +100,14 @@ The client requests an upload authorization, uploads through a short-lived URL, 
 ### AI assistant
 
 Safety triage runs before the language model. Routine questions retrieve clinician-approved, region- and language-tagged content. The response is constrained to retrieved passages and presents source links/review dates. Unsupported or concerning questions result in a human handoff or urgent-care action, not an invented answer.
+
+### Hospital and laboratory connection
+
+The initial release uses a patient-controlled wallet: the patient uploads a document or exports a visit summary and chooses whether to share it. Later integrations require an agreed provider interface, partner onboarding, patient consent, identity matching, format validation, error handling, and support ownership. In India, evaluate the current ABDM FHIR implementation guide and conformance requirements. Do not imply that a hospital record is synchronized until the integration confirms it.
+
+### Emergency and support numbers
+
+Maintain a region-configured contact directory, not a hard-coded global number. Each entry has a jurisdiction, use case, telephone value, official source, verification owner/date, and next review date. The app can show a verified offline number and open the device dialer after a user action; it must not claim to dispatch help or share location automatically. For an India rollout, government sources identify 112 for ERSS and 14416 for Tele-MANAS; confirm current availability, explain each service's scope, and keep mental-health support distinct from emergency dispatch.
 
 ## 7. Data and integrations
 

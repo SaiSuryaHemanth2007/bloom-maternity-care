@@ -29,6 +29,8 @@
 |---|---|---|---|
 | I1 | National Resource Centre for EHR Standards, [ABDM FHIR Implementation Guide, R4](https://nrces.in/ndhm/fhir/r4/index.html) | Interoperability profiles and data-exchange requirements for an India-context integration | Integration requires current conformance, ecosystem onboarding, consent and security review |
 | I2 | Government of India / MeitY, [Digital Personal Data Protection Act, 2023](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf) | Primary statutory text for privacy-law review | This link is not a legal interpretation; check commencement notifications, rules, and obligations with counsel |
+| I3 | Government of India, [Emergency Response Support System (112)](https://www.112.gov.in/) | Official entry point for the India ERSS emergency number | Verify connectivity, local operating details, and wording before launch; the app cannot promise dispatch |
+| I4 | Press Information Bureau, [Tele-MANAS helpline 14416](https://pib.gov.in/PressReleseDetailm.aspx?PRID=2321522&lang=1&reg=1) | Government source for mental-health support number and service description | Mental-health support is not emergency dispatch; reverify number, availability, languages, and service scope |
 
 ## Technical, security, and accessibility references
 
@@ -38,6 +40,9 @@
 | T2 | OWASP, [Application Security Verification Standard](https://asvs.owasp.org/) | Web application security verification requirements |
 | T3 | OWASP, [Mobile Application Security Verification Standard](https://mas.owasp.org/MASVS/) | Mobile application security requirements |
 | T4 | W3C, [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/) | Accessibility requirements and test criteria for web experiences |
+| T5 | Flutter, [Flutter documentation](https://docs.flutter.dev/) | Official framework documentation for building multiplatform user experiences |
+| T6 | Next.js, [Next.js documentation](https://nextjs.org/docs) | Official framework documentation for the separate responsive care-team portal |
+| T7 | NestJS, [NestJS documentation](https://docs.nestjs.com/) | Official framework documentation for the modular API |
 
 ## Product and design assumptions (not source-backed claims)
 
