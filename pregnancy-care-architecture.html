@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <title>Bloom — Build architecture</title>
+  <style>
+    :root {
+      --ink: #20352f; --muted: #6d7a73; --line: #e4e8e1; --paper: #fffefa;
+      --canvas: #f5f4ef; --green: #2f725d; --soft: #e8f2eb; --lav: #f0ecf7;
+      --amber: #f7f0dc; --shadow: 0 16px 44px rgba(37, 55, 46, .06);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); }
+    .wrap { max-width: 1180px; margin: auto; padding: 28px 24px 50px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 42px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 750; }
+    .mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 12px; color: white; background: var(--green); }
+    .label { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    h1 { margin: 8px 0 9px; font-size: clamp(30px, 4vw, 46px); letter-spacing: -1.7px; }
+    h2 { margin: 0; font-size: 17px; letter-spacing: -.3px; }
+    h3 { margin: 0 0 5px; font-size: 13px; }
+    p { color: var(--muted); line-height: 1.6; }
+    .intro { max-width: 800px; margin-bottom: 26px; }
+    .intro p { max-width: 730px; margin: 0; font-size: 14px; }
+    .badge { padding: 8px 11px; border: 1px solid #e6e5dc; border-radius: 99px; color: #806b2f; background: var(--amber); font-size: 10px; font-weight: 750; }
+    .section { margin-top: 23px; padding: 21px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: var(--shadow); }
+    .section-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 15px; }
+    .section-head p { margin: 5px 0 0; font-size: 11px; }
+    .clients { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .client { padding: 16px; border: 1px solid #e8ece6; border-radius: 15px; background: #fbfcf8; }
+    .client .label { margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { padding: 6px 8px; border-radius: 8px; color: #53645a; background: #edf2eb; font-size: 10px; font-weight: 650; }
+    .chip.purple { color: #665782; background: var(--lav); }
+    .down { display: grid; place-items: center; height: 34px; color: #a2aaa3; font-size: 20px; }
+    .backend { padding: 16px; border: 1px solid #dce8df; border-radius: 16px; background: #f1f8f2; }
+    .backend-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .modules { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+    .module { min-height: 90px; padding: 12px; border: 1px solid #e5ebe3; border-radius: 12px; background: white; }
+    .module strong { display: block; font-size: 11px; }
+    .module small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .data-row { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 9px; margin-top: 10px; }
+    .data { padding: 11px; border-radius: 11px; background: #fff; }
+    .data strong { display: block; font-size: 10px; }
+    .data small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.4; }
+    .outside { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .integration { padding: 13px; border: 1px dashed #d9ded6; border-radius: 12px; background: #fafaf6; }
+    .integration strong { display: block; font-size: 10px; }
+    .integration small { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .rag-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; align-items: stretch; }
+    .step { position: relative; padding: 13px; border-radius: 13px; background: var(--lav); }
+    .step .n { display: grid; place-items: center; width: 22px; height: 22px; margin-bottom: 9px; border-radius: 8px; color: #665782; background: white; font-size: 10px; font-weight: 800; }
+    .step strong { display: block; font-size: 10px; }
+    .step small { display: block; margin-top: 5px; color: #6e6780; font-size: 9px; line-height: 1.45; }
+    .guard { margin-top: 11px; padding: 12px 14px; border: 1px solid #f0dfd6; border-radius: 12px; color: #754d41; background: #fff7f2; font-size: 10px; line-height: 1.5; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .phase { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .phase .label { margin-bottom: 8px; }
+    .phase p { margin: 7px 0 0; font-size: 10px; }
+    .phase ul { margin: 9px 0 0; padding-left: 17px; color: #52635a; font-size: 10px; line-height: 1.75; }
+    .note { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #f5f5ef; color: #65736b; font-size: 10px; line-height: 1.55; }
+    footer { margin-top: 20px; color: #89938c; font-size: 9px; line-height: 1.6; }
+    @media (max-width: 760px) {
+      .wrap { padding: 18px 13px 35px; }
+      header { margin-bottom: 29px; }
+      .clients, .grid-3 { grid-template-columns: 1fr; }
+      .modules { grid-template-columns: repeat(2, 1fr); }
+      .data-row { grid-template-columns: repeat(2, 1fr); }
+      .outside { grid-template-columns: repeat(2, 1fr); }
+      .rag-flow { grid-template-columns: 1fr; }
+      .step { min-height: 76px; }
+      .section { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand"><span class="mark">✿</span> bloom <span style="color:#909a92;font-size:11px;font-weight:500">product architecture</span></div>
+      <span class="badge">Proposed MVP architecture</span>
+    </header>
+
+    <div class="intro">
+      <div class="label">Build the care service, not just the app</div>
+      <h1>One connected system.<br>Two trusted workspaces.</h1>
+      <p>Patients manage everyday care and ask for help. Authorized nurses and clinicians coordinate appointments, files, and follow-ups. A shared backend enforces consent, roles, and clear escalation boundaries.</p>
+    </div>
+
+    <section class="section">
+      <div class="section-head"><div><h2>1. People and apps</h2><p>Separate patient and staff experiences; use responsive layouts across phones, tablets, and web.</p></div></div>
+      <div class="clients">
+        <article class="client"><div class="label">Patient workspace</div><h3>Flutter app · Android + iOS</h3><div style="font-size:11px;color:#6d7a73">Responsive web/PWA for browser access; tablet-friendly layouts from the same design system.</div><div class="chips"><span class="chip">Daily plan</span><span class="chip">Approved movement</span><span class="chip">Bookings</span><span class="chip">AI Q&A</span><span class="chip">Mood check-in</span><span class="chip">SOS + offline contacts</span><span class="chip">Records + consent</span></div></article>
+        <article class="client"><div class="label">Care-team workspace</div><h3>Responsive web portal · tablet + desktop</h3><div style="font-size:11px;color:#6d7a73">Role-based screens for nurses, doctors, and coordinators; limited mobile web for field work if needed.</div><div class="chips"><span class="chip purple">Request queue</span><span class="chip purple">Availability + slots</span><span class="chip purple">Secure messages</span><span class="chip purple">Reviewed files</span><span class="chip purple">Video visits</span><span class="chip purple">Audit trail</span></div></article>
+      </div>
+      <div class="down">↓</div>
+      <div class="backend">
+        <div class="backend-title"><div><div class="label">Your backend API</div><strong style="font-size:14px">Start as a modular monolith</strong></div><span class="chip">HTTPS · versioned API</span></div>
+        <div class="modules">
+          <div class="module"><strong>Identity & consent</strong><small>Sign-in, roles, care-team membership, sharing permissions.</small></div>
+          <div class="module"><strong>Care coordination</strong><small>Appointments, availability, call requests, reminders, visit summaries.</small></div>
+          <div class="module"><strong>Clinical care plans</strong><small>Pregnancy profile, condition-specific logs, reviewed thresholds and escalation pathways.</small></div>
+          <div class="module"><strong>Health wallet</strong><small>Patient-authorized files, OCR drafts for confirmation, and clinician-friendly exports.</small></div>
+          <div class="module"><strong>AI gateway</strong><small>Safety triage, approved-content RAG, citations, human handoff.</small></div>
+        </div>
+        <div class="data-row">
+          <div class="data"><strong>PostgreSQL</strong><small>Users, consent, appointments, messages, care plans, audit events.</small></div>
+          <div class="data"><strong>Encrypted object storage</strong><small>Private files; short-lived access links and malware scanning.</small></div>
+          <div class="data"><strong>Background jobs</strong><small>Reminders, delivery retries, notification dispatch, retention tasks.</small></div>
+          <div class="data"><strong>Vector search</strong><small>Approved knowledge passages; start with Postgres/pgvector if suitable.</small></div>
+        </div>
+      </div>
+      <div class="down">↓</div>
+      <div class="outside">
+        <div class="integration"><strong>Push / SMS</strong><small>FCM/APNs and an approved SMS provider; local notification fallback.</small></div>
+        <div class="integration"><strong>Video provider</strong><small>Use a managed SDK; issue short-lived call tokens after authorization.</small></div>
+        <div class="integration"><strong>AI model provider</strong><small>Server-side only; keep provider replaceable and send minimal context.</small></div>
+        <div class="integration"><strong>Health records / ABHA</strong><small>Later, only through supported integrations and explicit patient consent.</small></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h2>2. Safe RAG request path</h2><p>Routine information and emergency handling must be different workflows.</p></div><span class="badge">AI is not the clinician</span></div>
+      <div class="rag-flow">
+        <div class="step"><span class="n">1</span><strong>Ask in any supported language</strong><small>Keep language preference; use only the minimum profile context the patient permits.</small></div>
+        <div class="step"><span class="n">2</span><strong>Safety triage first</strong><small>Deterministic, clinician-reviewed rules route red flags to urgent help or a human.</small></div>
+        <div class="step"><span class="n">3</span><strong>Retrieve approved sources</strong><small>Search reviewed, versioned passages tagged by language, topic, and care stage.</small></div>
+        <div class="step"><span class="n">4</span><strong>Generate a grounded reply</strong><small>Constrain answer to retrieved material; no diagnosis, prescriptions, or dosages.</small></div>
+        <div class="step"><span class="n">5</span><strong>Validate and hand off</strong><small>Check citations and response policy; show “ask a nurse” when uncertain.</small></div>
+      </div>
+      <div class="guard"><strong>Emergency boundary:</strong> SOS guidance must work without the AI and without internet. The app must not imply a call, booking, or message was sent unless the service confirms it. Display local contacts only after verifying they apply to the user's location.</div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h2>3. Build in safe increments</h2><p>Prove the care workflow before adding experimental automation.</p></div></div>
+      <div class="grid-3">
+        <article class="phase"><div class="label">Phase 1 · dependable basics</div><h3>Close the coordination gap</h3><ul><li>Pregnancy timeline and profile, including IVF/multiples dating confirmation</li><li>Appointment booking and care-team response queue</li><li>Health wallet and patient-reviewed visit summary</li><li>Consent, role access, privacy pledge, offline essentials</li><li>Postpartum and sensitive-notification controls</li></ul></article>
+        <article class="phase"><div class="label">Phase 2 · clinically governed</div><h3>Personalize with guardrails</h3><ul><li>Condition-specific logs with clinician-set plans</li><li>Urgent symptom routing reviewed for the local care pathway</li><li>Optional mood check-ins and human support</li><li>Multilingual, source-cited RAG pilot</li><li>Reviewed movement, nutrition, and postpartum guides</li></ul></article>
+        <article class="phase"><div class="label">Phase 3 · validate before scale</div><h3>Integrate cautiously</h3><ul><li>ABHA / hospital / lab connections where available</li><li>Report OCR as an unverified draft; patient confirms</li><li>Device data and decision support only after validation</li><li>Risk prediction only after clinical and regulatory review</li><li>Professionally reviewed language and regional content</li></ul></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h2>4. Production foundations</h2><p>Health workflows need operational ownership as much as software.</p></div></div>
+      <div class="grid-3">
+        <article class="phase"><h3>Privacy & access</h3><p>Collect the minimum data, encrypt it, scope and audit staff access, and support consent withdrawal and deletion. Make “no targeted ads and no sale of reproductive data” a measurable product commitment.</p></article>
+        <article class="phase"><h3>Clinical operations</h3><p>Define queue owners, staffed hours, local escalation and reviewed condition-specific plans. Alerts must use clinician-approved rules; logging is not continuous monitoring.</p></article>
+        <article class="phase"><h3>Quality & reliability</h3><p>Test language and regional fit, low-bandwidth/offline paths, notification delivery, sensitive pregnancy-status changes, postpartum continuity, accessibility, and user comprehension.</p></article>
+      </div>
+      <div class="note"><strong>Suggested technical shape:</strong> Flutter patient client + responsive React/Next.js staff portal + TypeScript/NestJS API + PostgreSQL + private object storage + job queue. Keep the backend modular rather than splitting into microservices early. Confirm hosting, privacy, and medical-software obligations with qualified local experts before handling real patient data.</div>
+    </section>
+
+    <footer>Concept architecture only. It is not a clinical protocol or legal assessment. Do not use prototype data for real patient care.</footer>
+  </main>
+</body>
+</html>

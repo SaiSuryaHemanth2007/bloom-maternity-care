@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f2">
+  <title>Bloom — Pregnancy care, together</title>
+  <style>
+    :root {
+      --ink: #20352f;
+      --muted: #71807a;
+      --line: #e7e9e3;
+      --paper: #fffefa;
+      --canvas: #f5f4ef;
+      --green: #2f725d;
+      --green-soft: #e7f2eb;
+      --peach: #f8e9df;
+      --lilac: #efebf8;
+      --yellow: #f8f0d7;
+      --red: #bd4d43;
+      --shadow: 0 18px 55px rgba(37, 55, 46, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    .app { max-width: 1440px; min-height: 100vh; margin: auto; padding: 20px 30px 34px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 750; letter-spacing: -.5px; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 13px; color: white; background: var(--green); font-size: 19px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .language, .profile, .role-switch { border: 1px solid var(--line); background: var(--paper); border-radius: 13px; padding: 10px 13px; color: var(--ink); }
+    .profile { display: flex; gap: 9px; align-items: center; }
+    .avatar { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #694c43; background: var(--peach); font-size: 12px; font-weight: 700; }
+    .role-switch { display: flex; gap: 3px; padding: 4px; background: #eeeee8; }
+    .role-switch button { border: 0; border-radius: 9px; padding: 8px 11px; color: var(--muted); background: transparent; font-size: 12px; font-weight: 650; }
+    .role-switch button.active { color: var(--ink); background: white; box-shadow: 0 2px 6px #20352f12; }
+    .welcome { display: flex; align-items: end; justify-content: space-between; margin: 28px 2px 21px; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: 1.4px; text-transform: uppercase; }
+    h1 { margin: 7px 0 4px; font-size: clamp(26px, 3vw, 36px); letter-spacing: -1.4px; }
+    .welcome p { margin: 0; color: var(--muted); font-size: 14px; }
+    .week-pill { border: 1px solid #dfe9e1; border-radius: 999px; padding: 10px 14px; color: var(--green); background: #f4faf5; font-size: 12px; font-weight: 700; }
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 21px; align-items: start; }
+    .sidebar { position: sticky; top: 16px; padding: 13px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: var(--shadow); }
+    .nav-label { padding: 12px 10px 8px; color: #9aa39c; font-size: 10px; font-weight: 750; letter-spacing: 1.15px; text-transform: uppercase; }
+    .nav { display: grid; gap: 4px; }
+    .nav button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 10px; border: 0; border-radius: 12px; color: #68756e; background: transparent; text-align: left; font-size: 13px; font-weight: 600; }
+    .nav button.active { color: var(--green); background: var(--green-soft); }
+    .nav-icon { display: grid; place-items: center; width: 23px; font-size: 16px; }
+    .sidebar-note { margin: 17px 3px 1px; padding: 13px; border-radius: 15px; background: #f7f5ef; }
+    .sidebar-note strong { display: block; margin-bottom: 5px; font-size: 12px; }
+    .sidebar-note p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .content { min-width: 0; }
+    .urgent { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; padding: 12px 15px; border: 1px solid #f0d8d1; border-radius: 15px; background: #fff8f4; }
+    .urgent-copy { display: flex; align-items: center; gap: 11px; font-size: 12px; }
+    .urgent-copy span:last-child { color: #79564e; line-height: 1.45; }
+    .urgent-copy strong { color: #733f37; }
+    .sos { flex: 0 0 auto; border: 0; border-radius: 11px; padding: 10px 14px; color: white; background: var(--red); font-size: 12px; font-weight: 750; }
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 15px; }
+    .card { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 19px; background: var(--paper); box-shadow: 0 8px 25px rgba(37, 55, 46, .035); }
+    .span-8 { grid-column: span 8; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+    .card-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .card h2 { margin: 0; font-size: 15px; letter-spacing: -.25px; }
+    .card-sub { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .text-link { border: 0; padding: 0; color: var(--green); background: transparent; font-size: 11px; font-weight: 700; }
+    .day-plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .plan-item { min-height: 110px; padding: 12px; border-radius: 14px; background: #f7f8f3; }
+    .plan-icon { display: grid; place-items: center; width: 29px; height: 29px; margin-bottom: 13px; border-radius: 10px; background: white; font-size: 15px; }
+    .plan-item strong { display: block; font-size: 12px; }
+    .plan-item small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.35; }
+    .progress { height: 6px; margin: 9px 0 0; overflow: hidden; border-radius: 9px; background: #e4e9e2; }
+    .progress span { display: block; height: 100%; border-radius: inherit; background: var(--green); }
+    .appointment { display: flex; align-items: center; gap: 13px; padding: 13px; border-radius: 15px; background: #f4f6f1; }
+    .date-tile { flex: 0 0 auto; width: 48px; padding: 7px 4px; border-radius: 12px; color: var(--green); background: white; text-align: center; }
+    .date-tile b { display: block; font-size: 17px; }
+    .date-tile small { font-size: 9px; font-weight: 750; letter-spacing: .8px; }
+    .appointment-info { min-width: 0; flex: 1; }
+    .appointment-info strong { display: block; font-size: 12px; }
+    .appointment-info small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .tag { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 5px 8px; border-radius: 99px; color: var(--green); background: var(--green-soft); font-size: 9px; font-weight: 750; }
+    .tag.amber { color: #8a6923; background: var(--yellow); }
+    .tag.purple { color: #65558f; background: var(--lilac); }
+    .med-row, .check-row, .queue-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #f0f1ec; }
+    .med-row:first-of-type, .check-row:first-of-type, .queue-row:first-of-type { border-top: 0; }
+    .check { display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid #dce5dc; border-radius: 7px; color: white; background: white; font-size: 11px; }
+    .check.done { border-color: var(--green); background: var(--green); }
+    .row-copy { flex: 1; min-width: 0; }
+    .row-copy strong { display: block; overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .row-copy small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .metric { display: flex; align-items: baseline; gap: 5px; margin: 13px 0 5px; }
+    .metric strong { font-size: 25px; letter-spacing: -.7px; }
+    .metric small { color: var(--muted); font-size: 10px; }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric-box { padding: 12px; border-radius: 14px; background: #f7f8f4; }
+    .metric-box label { color: var(--muted); font-size: 10px; }
+    .metric-box .metric { margin: 8px 0 0; }
+    .feature-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .feature { display: flex; align-items: start; gap: 10px; min-height: 76px; padding: 11px; border: 1px solid #eceee8; border-radius: 14px; background: #fff; }
+    .feature-icon { display: grid; place-items: center; flex: 0 0 29px; height: 29px; border-radius: 10px; background: #f5f5ee; font-size: 15px; }
+    .feature strong { display: block; font-size: 11px; }
+    .feature small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.35; }
+    .feature .tag { margin-top: 6px; }
+    .support-card { background: linear-gradient(135deg, #f1ecf8, #faf7fc); }
+    .support-card p { margin: 8px 0 13px; color: #6b617e; font-size: 11px; line-height: 1.55; }
+    .mood-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .mood-choice { display: flex; align-items: center; flex-direction: column; gap: 5px; min-width: 0; padding: 9px 3px; border: 1px solid #e8e2ef; border-radius: 12px; color: #665782; background: #fff; font-size: 16px; }
+    .mood-choice span { font-size: 9px; }
+    .mood-choice.selected { border-color: #9c8bbd; background: #eee9f5; box-shadow: 0 0 0 2px #cfc3df55; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .button { border: 1px solid #dfe7df; border-radius: 10px; padding: 9px 11px; color: var(--green); background: white; font-size: 10px; font-weight: 700; }
+    .button.primary { border-color: var(--green); color: white; background: var(--green); }
+    .chat-card { display: flex; flex-direction: column; min-height: 240px; background: #f6f8f3; }
+    .chat-bubble { align-self: flex-start; max-width: 94%; margin: 7px 0 11px; padding: 11px 12px; border-radius: 4px 13px 13px 13px; color: #4a5a51; background: white; font-size: 11px; line-height: 1.5; }
+    .chat-bubble.user { align-self: flex-end; margin-top: 0; border-radius: 13px 4px 13px 13px; color: #fff; background: var(--green); }
+    .chat-entry { display: flex; gap: 7px; margin-top: auto; padding-top: 10px; }
+    .chat-entry input { flex: 1; min-width: 0; border: 1px solid #e6e9e2; border-radius: 10px; padding: 10px; outline: 0; font-size: 10px; }
+    .send { width: 38px; border: 0; border-radius: 10px; color: white; background: var(--green); }
+    .consent-note { margin-top: 9px; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .hidden { display: none !important; }
+    .clinician-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .queue-row .avatar { flex: 0 0 auto; }
+    .queue-row .button { padding: 7px 9px; }
+    .queue-count { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 8px; color: #8c4b38; background: var(--peach); font-size: 10px; font-weight: 750; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; padding: 18px; background: #14251f88; }
+    .modal { width: min(440px, 100%); padding: 22px; border-radius: 20px; background: var(--paper); box-shadow: 0 25px 80px #10231e33; }
+    .modal h2 { margin: 0 0 8px; font-size: 20px; }
+    .modal p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .modal-actions { display: flex; justify-content: end; gap: 8px; margin-top: 19px; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 4; max-width: min(380px, calc(100vw - 32px)); padding: 13px 17px; border-radius: 12px; color: white; background: #263d34; box-shadow: var(--shadow); font-size: 12px; }
+    footer { display: flex; justify-content: space-between; gap: 18px; margin: 18px 4px 0; color: #929b94; font-size: 9px; line-height: 1.5; }
+    @media (max-width: 1000px) {
+      .app { padding: 17px; }
+      .layout { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; }
+      .sidebar { padding: 9px; }
+      .nav-label, .nav button span:last-child, .sidebar-note { display: none; }
+      .nav button { justify-content: center; padding: 12px 4px; }
+      .nav-icon { width: auto; font-size: 18px; }
+      .nav { padding-top: 4px; }
+    }
+    @media (max-width: 720px) {
+      .app { padding: 12px 12px 30px; }
+      .topbar { margin-bottom: 14px; }
+      .brand { font-size: 17px; }
+      .profile span:last-child { display: none; }
+      .role-switch { order: 3; width: 100%; justify-content: center; }
+      .topbar { flex-wrap: wrap; }
+      .top-actions { display: contents; }
+      .language { margin-left: auto; }
+      .profile { padding: 5px; }
+      .welcome { align-items: start; gap: 8px; margin: 16px 2px; }
+      .welcome p { max-width: 260px; font-size: 12px; }
+      .week-pill { padding: 8px 10px; white-space: nowrap; font-size: 10px; }
+      .layout { display: block; }
+      .sidebar { position: fixed; inset: auto 0 0; z-index: 2; padding: 5px 8px max(5px, env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); border-radius: 15px 15px 0 0; background: #fffefaed; backdrop-filter: blur(12px); }
+      .nav { display: flex; justify-content: space-around; }
+      .nav button { flex: 1; gap: 3px; flex-direction: column; padding: 6px 2px; font-size: 9px; }
+      .nav button span:last-child { display: block; }
+      .nav-icon { font-size: 16px; }
+      .nav-label, .sidebar-note { display: none; }
+      .content { padding-bottom: 58px; }
+      .urgent { align-items: start; }
+      .urgent-copy { align-items: start; }
+      .sos { padding: 9px 10px; }
+      .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; }
+      .day-plan { grid-template-columns: repeat(2, 1fr); }
+      .plan-item { min-height: 100px; }
+      .feature-list { grid-template-columns: 1fr 1fr; }
+      .mood-options { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      footer { padding-bottom: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✿</span> bloom <span style="color:#9aa39c;font-size:12px;font-weight:500">care, together</span></div>
+      <div class="top-actions">
+        <select class="language" id="language" aria-label="Choose language">
+          <option value="English">English</option><option value="हिन्दी">हिन्दी</option><option value="తెలుగు">తెలుగు</option><option value="தமிழ்">தமிழ்</option>
+        </select>
+        <button class="profile" type="button" data-action="profile"><span class="avatar">AN</span><span>Ananya Nair</span></button>
+        <div class="role-switch" aria-label="App view">
+          <button class="active" data-role="mother">Mother app</button>
+          <button data-role="care">Care team view</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div><div class="eyebrow">Monday · 18 August</div><h1 id="welcome-title">Good morning, Ananya <span aria-hidden="true">☀️</span></h1><p id="welcome-sub">A little care, a little at a time. Your care team is here with you.</p></div>
+      <div class="week-pill">Week 24 · 2nd trimester</div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="nav-label">Your care</div>
+        <nav class="nav">
+          <button class="active" data-page="today"><span class="nav-icon">⌂</span><span>Today</span></button>
+          <button data-page="wellness"><span class="nav-icon">♡</span><span>Wellness</span></button>
+          <button data-page="visits"><span class="nav-icon">▣</span><span>Visits & meds</span></button>
+          <button data-page="support"><span class="nav-icon">☁</span><span>Support</span></button>
+          <button data-page="records"><span class="nav-icon">▤</span><span>My records</span></button>
+          <button data-page="careteam"><span class="nav-icon">✚</span><span>Care team</span></button>
+        </nav>
+        <div class="nav-label">Quick access</div>
+        <div class="sidebar-note"><strong>Need a person?</strong><p>Request a nurse call. If this feels urgent, use SOS to contact help now.</p></div>
+      </aside>
+
+      <main class="content">
+        <section class="urgent" aria-label="Emergency help">
+          <div class="urgent-copy"><span style="font-size:18px">♡</span><span><strong>Not feeling right?</strong> You don't need to figure it out alone. Talk to your care team or get urgent help.</span></div>
+          <button class="sos" data-action="sos">SOS · Get help</button>
+        </section>
+
+        <div class="grid mother-view">
+          <section class="card span-8">
+            <div class="card-head"><div><h2>Your gentle plan for today</h2><div class="card-sub">Small steps count. Adjust anything to fit your day.</div></div><button class="text-link" data-action="plan">See weekly plan →</button></div>
+            <div class="day-plan">
+              <div class="plan-item"><span class="plan-icon">🚶</span><strong>Movement plan</strong><small>Clinician-approved activity</small><div class="progress"><span style="width:0%" data-progress="exercise"></span></div></div>
+              <div class="plan-item"><span class="plan-icon">🥣</span><strong>Eat nourishing</strong><small>Next: fruit + handful of nuts</small><div class="progress"><span style="width:45%"></span></div></div>
+              <div class="plan-item"><span class="plan-icon">💧</span><strong>Water check-in</strong><small><b id="water-count">4</b> of 8 glasses</small><div class="progress"><span id="water-progress" style="width:50%"></span></div></div>
+              <div class="plan-item"><span class="plan-icon">🌿</span><strong>Pause & breathe</strong><small>2-minute mindful reset</small><div class="progress"><span style="width:0%" data-progress="breathing"></span></div></div>
+            </div>
+            <div class="button-row" style="margin-top:12px"><button class="button" data-action="water">+ Log a glass</button><button class="button" data-action="exercise">✓ Mark movement done</button><button class="button" data-action="breathing">Start breathing pause</button></div>
+          </section>
+
+          <section class="card span-4">
+            <div class="card-head"><div><h2>Next checkup</h2><div class="card-sub">Your visit, all in one place</div></div><span class="tag">In 4 days</span></div>
+            <div class="appointment"><div class="date-tile"><small>AUG</small><b>22</b></div><div class="appointment-info"><strong>Antenatal checkup</strong><small>Dr. Meera Rao · 10:30 AM</small></div></div>
+            <div class="check-row" style="margin-top:10px"><span class="check done">✓</span><span class="row-copy"><strong>Bring your blood test report</strong><small>Added to your visit list</small></span></div>
+            <div class="button-row"><button class="button primary" data-action="booking">Book / change slot</button><button class="button" data-action="appointment">Visit details</button></div>
+          </section>
+
+          <section class="card span-12">
+            <div class="card-head"><div><h2>Your pregnancy timeline</h2><div class="card-sub">A simple view of your journey, upcoming care, and saved questions.</div></div><button class="text-link" data-action="tracker">View full tracker →</button></div>
+            <div class="metric-grid">
+              <div class="metric-box"><label>Current stage</label><div class="metric"><strong>Week 24</strong><small>of 40 · sample</small></div><div class="progress"><span style="width:60%"></span></div></div>
+              <div class="metric-box"><label>Trimester</label><div class="metric"><strong>Second</strong><small>confirm dates with your clinician</small></div></div>
+              <div class="metric-box"><label>Next planned milestone</label><div class="metric"><strong>Care visit</strong><small>Aug 22 · appointment details above</small></div></div>
+              <div class="metric-box"><label>Personal notes</label><div class="metric"><strong>Questions</strong><small>Save topics for your next visit</small></div></div>
+            </div>
+            <div class="consent-note">Week and date information should use the dating confirmed by the maternity team. Week-by-week education should come from reviewed sources; this tracker does not assess fetal growth or health.</div>
+          </section>
+
+          <section class="card span-5">
+            <div class="card-head"><div><h2>Medicine reminders</h2><div class="card-sub">Today · following your care plan</div></div><button class="text-link" data-action="meds">Manage →</button></div>
+            <div class="med-row"><button class="check done" data-check="iron">✓</button><span class="row-copy"><strong>Iron supplement</strong><small>After lunch · 1:00 PM</small></span><span class="tag">Taken</span></div>
+            <div class="med-row"><button class="check" data-check="vitamin">✓</button><span class="row-copy"><strong>Prenatal vitamin</strong><small>With dinner · 7:00 PM</small></span><span class="tag amber">Later</span></div>
+            <div class="consent-note">Reminders reflect your clinician's instructions. Ask your clinician before changing medicines.</div>
+          </section>
+
+          <section class="card span-7">
+            <div class="card-head"><div><h2>Wellness check-in</h2><div class="card-sub">Optional tracking to help you notice patterns and share them at a visit.</div></div><button class="text-link" data-action="log">Add a reading →</button></div>
+            <div class="metric-grid">
+              <div class="metric-box"><label>Blood pressure · last logged Aug 16</label><div class="metric"><strong>118/76</strong><small>mmHg</small></div></div>
+              <div class="metric-box"><label>Blood sugar · last logged Aug 16</label><div class="metric"><strong>92</strong><small>mg/dL · fasting</small></div></div>
+            </div>
+            <div class="consent-note">Logging is not monitoring. The app does not interpret readings or replace your clinician's advice.</div>
+          </section>
+
+          <section class="card span-6 support-card">
+            <div class="card-head"><div><h2>Mood check-in</h2><div class="card-sub">Mood changes can be worth talking about; you deserve support.</div></div><span>☁️</span></div>
+            <p>Optional and private by default. Choose what best describes how you feel today—this is for reflection, not diagnosis.</p>
+            <div class="mood-options" role="group" aria-label="Optional mood check-in">
+              <button class="mood-choice" data-mood="Calm">☀️<span>Calm</span></button>
+              <button class="mood-choice" data-mood="Okay">🌿<span>Okay</span></button>
+              <button class="mood-choice" data-mood="Anxious">🌧️<span>Anxious</span></button>
+              <button class="mood-choice" data-mood="Low">☁️<span>Low</span></button>
+              <button class="mood-choice" data-mood="Overwhelmed">💭<span>Overwhelmed</span></button>
+            </div>
+            <div class="button-row" style="margin-top:11px"><button class="button" data-action="grounding">Try a grounding pause</button><button class="button" data-action="call">Ask for a call</button><button class="button" data-action="mental">Talk to someone now</button></div>
+            <div class="consent-note">You choose whether to share a check-in with your care team. If you feel unsafe or may harm yourself, contact emergency help or a trusted person now.</div>
+          </section>
+
+          <section class="card span-6 chat-card">
+            <div class="card-head"><div><h2>Ask a small question</h2><div class="card-sub">Trusted guidance, in your language</div></div><span class="tag purple">AI · with sources</span></div>
+            <div class="chat-bubble">Hi Ananya. What would you like to know? I can share general information and help you reach your care team.</div>
+            <div class="chat-bubble user">Is walking okay today?</div>
+            <div class="chat-bubble">Gentle activity may be appropriate for many people, but follow your clinician's advice and pause if you feel unwell. Would you like a nurse to call you?</div>
+            <div class="chat-entry"><input id="chat-input" placeholder="Type in English, हिन्दी or తెలుగు…" aria-label="Ask a question"><button class="send" data-action="chat" aria-label="Send message">↑</button></div>
+            <div class="consent-note">General information, not medical advice. For urgent symptoms, use SOS. Sources are shown with health answers.</div>
+          </section>
+
+          <section class="card span-12">
+            <div class="card-head"><div><h2>More ways to care, together</h2><div class="card-sub">Choose what helps. Sharing and connected records are always opt-in.</div></div><button class="text-link" data-action="features">Explore all →</button></div>
+            <div class="feature-list">
+              <div class="feature"><span class="feature-icon">🪪</span><div><strong>ABHA health records</strong><small>Connect antenatal records, reports and vaccinations with your consent.</small><span class="tag">Connect securely</span></div></div>
+              <div class="feature"><span class="feature-icon">📄</span><div><strong>Understand a report</strong><small>Plain-language explanation of a report; not a diagnosis. Review with your clinician.</small><span class="tag purple">Clinician-reviewed</span></div></div>
+              <div class="feature"><span class="feature-icon">👪</span><div><strong>Family support</strong><small>Share selected reminders or SOS alerts with a person you trust.</small><span class="tag">You control access</span></div></div>
+              <div class="feature"><span class="feature-icon">📡</span><div><strong>Stay connected offline</strong><small>Save care contacts and reminders; SMS fallback where available.</small><span class="tag">Low network friendly</span></div></div>
+              <div class="feature"><span class="feature-icon">🌱</span><div><strong>After-birth care</strong><small>Postpartum recovery, mood check-ins and newborn-care guidance.</small><span class="tag purple">Care continues</span></div></div>
+              <div class="feature"><span class="feature-icon">🧑🏽‍⚕️</span><div><strong>Community health worker</strong><small>With your consent, coordinate follow-ups with an ASHA worker or nurse.</small><span class="tag">Consent-based</span></div></div>
+            </div>
+          </section>
+          <section class="card span-12">
+            <div class="card-head"><div><h2>On the horizon</h2><div class="card-sub">Potential future tools — not enabled for clinical decisions until validated and approved.</div></div><span class="tag amber">Needs clinical validation</span></div>
+            <div class="feature-list">
+              <div class="feature"><span class="feature-icon">⌚</span><div><strong>Wearable connections</strong><small>Explore activity or blood-pressure device data with clinical oversight.</small></div></div>
+              <div class="feature"><span class="feature-icon">✦</span><div><strong>Clinician-reviewed risk flags</strong><small>Potential review support only; never an automated diagnosis or substitute for care.</small></div></div>
+              <div class="feature"><span class="feature-icon">▣</span><div><strong>Remote appointments</strong><small>Secure video follow-ups with a nurse or doctor, where the service is available.</small></div></div>
+              <div class="feature"><span class="feature-icon">◉</span><div><strong>Guided visual learning</strong><small>Explore interactive lessons for safe movement and newborn care.</small></div></div>
+            </div>
+          </section>
+          <section class="card span-12">
+            <div class="card-head"><div><h2>Getting ready for birth</h2><div class="card-sub">A shared checklist with your care team and chosen hospital.</div></div><span class="tag">Plan together</span></div>
+            <div class="feature-list">
+              <div class="feature"><span class="feature-icon">🏥</span><div><strong>Confirm your birth facility</strong><small>Save the hospital, route, contact number, and who will accompany you.</small><span class="tag">Patient + care team</span></div></div>
+              <div class="feature"><span class="feature-icon">🩸</span><div><strong>Ask about blood-bank planning</strong><small>Your clinician and hospital confirm whether any preparation is needed and when. Availability is never guaranteed by the app.</small><span class="tag amber">Hospital-confirmed</span></div></div>
+              <div class="feature"><span class="feature-icon">🧳</span><div><strong>Pack and paperwork checklist</strong><small>Keep identification, records, essentials, and preferred support contacts together.</small><span class="tag">Save offline</span></div></div>
+              <div class="feature"><span class="feature-icon">📞</span><div><strong>Know the urgent route</strong><small>Keep your maternity unit and local emergency contacts easy to reach.</small><span class="tag">One-tap access</span></div></div>
+            </div>
+          </section>
+          <section class="card span-12">
+            <div class="card-head"><div><h2>Movement & birth preparation</h2><div class="card-sub">Optional ideas to discuss with your maternity care team and adapt to your needs.</div></div><span class="tag purple">Clinician-reviewed</span></div>
+            <div class="feature-list">
+              <div class="feature"><span class="feature-icon">🚶</span><div><strong>Gentle walking</strong><small>Only if it fits your clinician-approved activity plan.</small></div></div>
+              <div class="feature"><span class="feature-icon">🧘</span><div><strong>Supported mobility</strong><small>Simple, low-impact movement with reviewed modifications.</small></div></div>
+              <div class="feature"><span class="feature-icon">🌬️</span><div><strong>Breathing & relaxation</strong><small>Practice a calming routine; it does not guarantee an easier delivery.</small></div></div>
+              <div class="feature"><span class="feature-icon">🎥</span><div><strong>Reviewed demonstrations</strong><small>Accessible, multilingual guides with clear safety notes and alternatives.</small></div></div>
+            </div>
+            <div class="button-row" style="margin-top:12px"><button class="button primary" data-action="exerciseplan">View my movement plan</button><button class="button" data-action="call">Ask my care team</button></div>
+            <div class="consent-note">The app should show activities only after appropriate clinical review. Pregnancy conditions and recovery needs differ; ask your clinician before starting or changing exercise. Stop if you feel unwell or develop new symptoms, and seek medical advice.</div>
+          </section>
+          <section class="card span-12">
+            <div class="card-head"><div><h2>Care that fits your pregnancy</h2><div class="card-sub">Personalized workflows for different journeys—with the care team in control of clinical guidance.</div></div><span class="tag">Patient-first</span></div>
+            <div class="feature-list">
+              <div class="feature"><span class="feature-icon">🧩</span><div><strong>Pregnancy profile that fits</strong><small>Support singleton or multiple pregnancies and IVF dating, confirmed with the care team.</small><span class="tag">Clinician-confirmed dates</span></div></div>
+              <div class="feature"><span class="feature-icon">🩺</span><div><strong>Condition-specific tracking</strong><small>Optional glucose, blood-pressure, or thyroid logs tied to a clinician-provided plan—not app-generated targets.</small><span class="tag amber">Clinical review required</span></div></div>
+              <div class="feature"><span class="feature-icon">🗂️</span><div><strong>Health wallet & visit summary</strong><small>Organize scans, lab reports, and prescriptions; prepare a concise patient-reviewed summary for appointments.</small><button class="button" data-action="healthwallet">Open health wallet</button></div></div>
+              <div class="feature"><span class="feature-icon">🌏</span><div><strong>Local, reviewed guidance</strong><small>Use local units, languages, care schedules, and culturally relevant nutrition education.</small><span class="tag purple">Locally reviewed</span></div></div>
+              <div class="feature"><span class="feature-icon">📶</span><div><strong>Low-bandwidth by design</strong><small>Text-first screens, saved essentials, and queued non-urgent updates when connectivity returns.</small><span class="tag">Offline essentials</span></div></div>
+              <div class="feature"><span class="feature-icon">🛡️</span><div><strong>Privacy without ad tracking</strong><small>Make privacy a product promise: no targeted ads or sale of reproductive health data.</small><span class="tag">Privacy pledge</span></div></div>
+              <div class="feature"><span class="feature-icon">🌷</span><div><strong>Care continues after birth</strong><small>Keep maternal recovery, emotional wellbeing, and feeding support visible after delivery.</small><span class="tag">Postpartum care</span></div></div>
+              <div class="feature"><span class="feature-icon">🤍</span><div><strong>Compassionate status changes</strong><small>Pause pregnancy updates and choose sensitive support if a pregnancy ends.</small><button class="button" data-action="pregnancychange">Manage pregnancy updates</button></div></div>
+            </div>
+            <div class="consent-note">Red-flag routing and any condition-specific alerts must follow locally approved clinical protocols. Logs are not continuous monitoring and must not replace clinical care.</div>
+          </section>
+        </div>
+
+        <div class="grid clinician-view hidden">
+          <section class="card span-8">
+            <div class="card-head clinician-head"><div><h2>Care team queue</h2><div class="card-sub">Requests needing a human response · assigned by urgency policy</div></div><span class="tag amber"><span class="queue-count">3</span>&nbsp; open requests</span></div>
+            <div class="queue-row"><span class="avatar">AN</span><span class="row-copy"><strong>Ananya Nair · Week 24</strong><small>Call requested · “Feeling unsure about a symptom” · 8 min ago</small></span><span class="tag amber">Review now</span><button class="button primary" data-action="accept">Review</button></div>
+            <div class="queue-row"><span class="avatar" style="background:#e8edf7;color:#4d5f86">SK</span><span class="row-copy"><strong>Sana Khan · Week 31</strong><small>Follow-up request · 22 min ago</small></span><span class="tag">Routine</span><button class="button" data-action="accept">Open</button></div>
+            <div class="queue-row"><span class="avatar" style="background:#f5efd9;color:#80672e">MR</span><span class="row-copy"><strong>Meera R. · Postpartum day 5</strong><small>Mood check-in follow-up · 1 hr ago</small></span><span class="tag purple">Private</span><button class="button" data-action="accept">Open</button></div>
+            <div class="consent-note">Urgent symptoms are routed to emergency instructions first and must never wait in this queue. This is a prototype queue, not a staffed service.</div>
+          </section>
+          <section class="card span-4">
+            <div class="card-head"><div><h2>Today's follow-ups</h2><div class="card-sub">Care plan reminders</div></div></div>
+            <div class="metric-grid">
+              <div class="metric-box"><label>Call requests</label><div class="metric"><strong>3</strong><small>to review</small></div></div>
+              <div class="metric-box"><label>Missed check-ins</label><div class="metric"><strong>5</strong><small>follow up gently</small></div></div>
+            </div>
+            <div class="check-row" style="margin-top:12px"><span class="check done">✓</span><span class="row-copy"><strong>Review incoming requests</strong><small>Respect urgency and working hours</small></span></div>
+            <div class="check-row"><span class="check"></span><span class="row-copy"><strong>Confirm tomorrow's visits</strong><small>Send reminders in preferred language</small></span></div>
+          </section>
+          <section class="card span-6">
+            <div class="card-head"><div><h2>Patient snapshot · Ananya Nair</h2><div class="card-sub">Shared by the patient for this care interaction</div></div><span class="tag">Consent active</span></div>
+            <div class="metric-grid">
+              <div class="metric-box"><label>Pregnancy</label><div class="metric"><strong>Week 24</strong></div></div>
+              <div class="metric-box"><label>Preferred language</label><div class="metric"><strong>తెలుగు</strong></div></div>
+              <div class="metric-box"><label>Last BP shared</label><div class="metric"><strong>118/76</strong><small>Aug 16 · patient-entered</small></div></div>
+              <div class="metric-box"><label>Next visit</label><div class="metric"><strong>Aug 22</strong><small>10:30 AM</small></div></div>
+            </div>
+            <div class="consent-note">Only patient-authorized details are shown. Confirm readings and history directly; this snapshot is not a medical record or diagnosis.</div>
+          </section>
+          <section class="card span-6">
+            <div class="card-head"><div><h2>Respond to Ananya</h2><div class="card-sub">Choose a safe next step and document the follow-up.</div></div><span>💬</span></div>
+            <div class="button-row"><button class="button primary" data-action="video">Start video call</button><button class="button" data-action="call">Request phone call</button></div>
+            <div class="check-row" style="margin-top:11px"><span class="check"></span><span class="row-copy"><strong>Send reviewed care-plan update</strong><small>Visible to patient after clinician approval</small></span></div>
+            <div class="check-row"><span class="check"></span><span class="row-copy"><strong>Escalate to obstetrician</strong><small>Follow local clinical pathway</small></span></div>
+            <div class="consent-note">Video requires a secure, configured provider and clinician availability. Never use this prototype for real patient care.</div>
+          </section>
+          <section class="card span-12">
+            <div class="card-head"><div><h2>Care-team workspace</h2><div class="card-sub">A private channel for reviewed files, appointment coordination, and patient questions.</div></div><span class="tag">Role-based access</span></div>
+            <div class="feature-list">
+              <div class="feature"><span class="feature-icon">📎</span><div><strong>Share a document</strong><small>Upload a visit summary or reviewed care-plan update for the patient.</small><button class="button" data-action="upload">Choose file</button></div></div>
+              <div class="feature"><span class="feature-icon">🗓️</span><div><strong>Offer appointment times</strong><small>Propose available slots; the patient confirms or requests another time.</small><button class="button" data-action="booking">Propose slots</button></div></div>
+              <div class="feature"><span class="feature-icon">💬</span><div><strong>Secure patient chat</strong><small>Answer non-urgent questions within stated service hours and response expectations.</small><button class="button" data-action="securechat">Open conversation</button></div></div>
+              <div class="feature"><span class="feature-icon">🔐</span><div><strong>Consent and access history</strong><small>Review who can see shared records and record actions for accountability.</small><button class="button" data-action="consent">Review access</button></div></div>
+            </div>
+            <div class="consent-note">Messages are not an emergency service. Use the clinical escalation pathway for urgent concerns; routine inboxes need staffed hours and ownership.</div>
+          </section>
+          <section class="card span-12">
+            <div class="card-head"><div><h2>Tools for the care team</h2><div class="card-sub">Community follow-up and continuity of care</div></div></div>
+            <div class="feature-list">
+              <div class="feature"><span class="feature-icon">🧑🏽‍⚕️</span><div><strong>ASHA / nurse coordination</strong><small>Consent-based task list for visits, reminders and follow-ups.</small><span class="tag">Role-based access</span></div></div>
+              <div class="feature"><span class="feature-icon">📈</span><div><strong>Patient-entered readings</strong><small>Review reported BP / glucose values with context; no automated diagnosis.</small><span class="tag amber">Clinician review</span></div></div>
+              <div class="feature"><span class="feature-icon">🌍</span><div><strong>Language preferences</strong><small>Use reviewed translations and interpretation support for calls.</small><span class="tag purple">Localised care</span></div></div>
+              <div class="feature"><span class="feature-icon">🔒</span><div><strong>Privacy and audit</strong><small>Record consent, access and care actions; support patient data controls.</small><span class="tag">Privacy by design</span></div></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <footer><span>Bloom is a care companion, not an emergency service or a replacement for medical care.</span><span>Prototype · Sample patient information only</span></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal"><div class="eyebrow" id="modal-label">BLOOM CARE</div><h2 id="modal-title"></h2><p id="modal-copy"></p><div class="modal-actions"><button class="button" data-action="close">Close</button><button class="button primary" id="modal-primary">Continue</button></div></div>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script>
+    (function () {
+      var modal = document.getElementById("modal");
+      var toast = document.getElementById("toast");
+      var toastTimer;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.add("hidden"); }, 2800);
+      }
+      var content = {
+        sos: ["Emergency help", "If you have severe bleeding, trouble breathing, a seizure, severe pain, or another immediate danger, contact local emergency services or go to the nearest emergency department now. Do not wait for an app response. In India, call 112 for emergency help; 108 ambulance availability may vary by area.", "Show emergency options"],
+        call: ["Request a care-team call", "Tell us what you need help with. A nurse can respond during staffed hours. If symptoms may be urgent, use emergency services now instead of waiting for a callback.", "Send call request"],
+        video: ["Start a video visit", "This demo does not connect to a real clinician or video service. In a live app, show availability, confirm consent, and offer a phone-call fallback.", "Request video visit"],
+        mood: ["Private mood check-in", "A brief check-in can help you reflect on how you are feeling. It is not a diagnosis. If you feel at risk of harming yourself or someone else, contact emergency support or a trusted person now.", "Begin check-in"],
+        mental: ["Talk to someone now", "In India, Tele-MANAS can be reached at 14416. If you are in immediate danger, contact local emergency services.", "Show support options"],
+        accept: ["Review care request", "In a live service, confirm the patient's identity and consent, assess urgency using your clinical protocol, and document the next step. This sample queue is not monitored.", "Open request"],
+        records: ["Connect health records", "ABHA linking should be voluntary and use explicit consent. This prototype does not connect to ABDM or access health records.", "Review consent"],
+        booking: ["Checkup appointment slots", "A live service should show clinic-confirmed availability, visit type, location or video option, and a realistic queue estimate. Urgent cases may affect wait times. This demo does not reserve appointments.", "View available slots"],
+        upload: ["Share a care document", "A live portal should scan and securely store files, record who uploaded them, and share them only with the patient's permission. No file is uploaded in this demo.", "Choose a file"],
+        securechat: ["Secure care-team chat", "Use this for non-urgent questions during stated service hours. Show delivery status and response expectations, and route urgent concerns to emergency guidance.", "Open conversation"],
+        consent: ["Patient sharing controls", "Patients should be able to review and revoke optional sharing. Access to records should be limited by role and recorded in an audit history.", "Review access"],
+        exerciseplan: ["Your movement plan", "This demo does not prescribe exercises. In a live app, show only clinician-reviewed activities appropriate to the patient's care plan, with modifications and a clear way to ask the care team. No exercise can guarantee an easier or faster delivery.", "Review with my clinician"],
+        tracker: ["Pregnancy timeline", "A live tracker can show clinician-confirmed pregnancy dating, upcoming appointments, reviewed week-by-week education, and questions for visits. This prototype uses sample data and does not assess fetal growth or health.", "Review my dates"],
+        grounding: ["Grounding pause", "Take a comfortable moment to notice your surroundings and breathe at your own pace. Stop if this feels uncomfortable. You can also ask your care team for support.", "Done"],
+        healthwallet: ["Health wallet", "A live health wallet should store patient-selected documents securely, label OCR results as unverified, let the patient correct details, and create a visit summary they can review before sharing. This demo stores no files.", "Choose a document"],
+        pregnancychange: ["Manage pregnancy updates", "A real app should offer a private, compassionate way to pause or change pregnancy-related updates, without requiring the patient to explain. Offer optional support resources and make data-sharing choices clear. This demo changes nothing.", "Review notification settings"],
+        default: ["Feature preview", "This is a clickable design prototype. Connecting real accounts, records, reminders, calls or clinical workflows requires secure services and clinical review.", "Got it"]
+      };
+      function openModal(key) {
+        var item = content[key] || content.default;
+        document.getElementById("modal-title").textContent = item[0];
+        document.getElementById("modal-copy").textContent = item[1];
+        document.getElementById("modal-primary").textContent = item[2];
+        modal.classList.remove("hidden");
+      }
+      document.addEventListener("click", function (event) {
+        var target = event.target.closest("[data-action], [data-role], [data-page], [data-check], [data-mood]");
+        if (!target) return;
+        if (target.hasAttribute("data-role")) {
+          var care = target.getAttribute("data-role") === "care";
+          document.querySelectorAll("[data-role]").forEach(function (button) { button.classList.toggle("active", button === target); });
+          document.querySelector(".mother-view").classList.toggle("hidden", care);
+          document.querySelector(".clinician-view").classList.toggle("hidden", !care);
+          document.getElementById("welcome-title").innerHTML = care ? "Good morning, care team <span aria-hidden=\"true\">☀️</span>" : "Good morning, Ananya <span aria-hidden=\"true\">☀️</span>";
+          document.getElementById("welcome-sub").textContent = care ? "A clear view of follow-ups, with patient consent at the centre." : "A little care, a little at a time. Your care team is here with you.";
+          return;
+        }
+        if (target.hasAttribute("data-page")) {
+          document.querySelectorAll("[data-page]").forEach(function (button) { button.classList.toggle("active", button === target); });
+          var page = target.getAttribute("data-page");
+          var map = { today: ".mother-view", wellness: ".mother-view", visits: ".mother-view", support: ".mother-view", records: ".mother-view", careteam: ".clinician-view" };
+          if (page === "careteam") {
+            document.querySelector('[data-role="care"]').click();
+          } else {
+            document.querySelector('[data-role="mother"]').click();
+            if (page !== "today") showToast(page === "wellness" ? "Wellness tools are on today's care plan." : page === "visits" ? "Your checkups and medicine reminders are on today's page." : page === "support" ? "Emotional support and call requests are on today's page." : "Your records and consent controls are in the feature panel.");
+          }
+          return;
+        }
+        if (target.hasAttribute("data-check")) {
+          var done = target.classList.toggle("done");
+          target.textContent = done ? "✓" : "";
+          showToast(done ? "Reminder marked as taken." : "Reminder marked as not taken.");
+          return;
+        }
+        if (target.hasAttribute("data-mood")) {
+          document.querySelectorAll("[data-mood]").forEach(function (button) { button.classList.toggle("selected", button === target); });
+          showToast("Mood noted in this demo only. It is not shared or saved.");
+          return;
+        }
+        var action = target.getAttribute("data-action");
+        if (!action) return;
+        if (action === "close") { modal.classList.add("hidden"); return; }
+        if (action === "water") {
+          var count = document.getElementById("water-count");
+          var next = Math.min(8, parseInt(count.textContent, 10) + 1);
+          count.textContent = next;
+          document.getElementById("water-progress").style.width = (next / 8 * 100) + "%";
+          showToast("Water check-in saved on this device.");
+          return;
+        }
+        if (action === "exercise" || action === "breathing") {
+          var bar = document.querySelector('[data-progress="' + action + '"]');
+          bar.style.width = "100%";
+          showToast(action === "exercise" ? "Movement marked complete. Only do what feels safe for you." : "Lovely. Take the next moment at your own pace.");
+          return;
+        }
+        if (action === "chat") {
+          var input = document.getElementById("chat-input");
+          if (input.value.trim()) { showToast("Demo only: a real answer requires clinician-reviewed sources and safety checks."); input.value = ""; }
+          else showToast("Type a question first.");
+          return;
+        }
+        openModal(action);
+      });
+      document.getElementById("modal-primary").addEventListener("click", function () {
+        var title = document.getElementById("modal-title").textContent;
+        modal.classList.add("hidden");
+        if (title.indexOf("call") !== -1 || title.indexOf("video") !== -1 || title.indexOf("request") !== -1) showToast("Demo only: no real request was sent.");
+        else if (title.indexOf("Emergency") !== -1) showToast("Contact local emergency services directly. This demo cannot call for you.");
+        else showToast("Demo only: no data was shared.");
+      });
+      document.getElementById("language").addEventListener("change", function (event) {
+        showToast("Language preference set to " + event.target.value + ". Full translations need clinical review.");
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") modal.classList.add("hidden");
+        if (event.key === "Enter" && event.target.id === "chat-input") document.querySelector('[data-action="chat"]').click();
+      });
+    }());
+  </script>
+</body>
+</html>
