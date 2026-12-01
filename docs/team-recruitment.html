@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e32">
+  <title>Join Bloom Care · Hackathon team</title>
+  <style>
+    :root {
+      --forest: #153e32;
+      --green: #2f725d;
+      --lime: #d7ed9f;
+      --cream: #f7f5ed;
+      --paper: #fffefa;
+      --ink: #20352f;
+      --muted: #64746b;
+      --line: #e4e9e1;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; color: var(--ink); background: #e9eee8; }
+    .poster {
+      position: relative; max-width: 930px; margin: auto; overflow: hidden;
+      border-radius: 27px; background: var(--cream); box-shadow: 0 25px 80px #17372a20;
+    }
+    .hero { position: relative; padding: 42px 48px 38px; color: white; background: var(--forest); }
+    .hero:after { position: absolute; top: -110px; right: -56px; width: 310px; height: 310px; border: 1px solid #ffffff24; border-radius: 50%; content: ""; }
+    .hero:before { position: absolute; top: -65px; right: -12px; width: 220px; height: 220px; border: 1px solid #ffffff1f; border-radius: 50%; content: ""; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 750; letter-spacing: 1.5px; text-transform: uppercase; }
+    .mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; color: var(--forest); background: var(--lime); font-size: 20px; }
+    .eyebrow { margin-top: 37px; color: var(--lime); font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { max-width: 660px; margin: 10px 0 12px; font-size: clamp(38px, 7vw, 65px); line-height: .98; letter-spacing: -3px; }
+    .hero p { max-width: 570px; margin: 0; color: #e3ebe5; font-size: 15px; line-height: 1.6; }
+    .spots { position: absolute; right: 45px; bottom: 40px; z-index: 1; display: grid; place-items: center; width: 86px; height: 86px; border-radius: 50%; color: var(--forest); background: var(--lime); text-align: center; transform: rotate(7deg); }
+    .spots strong { display: block; font-size: 28px; line-height: 1; }
+    .spots span { display: block; margin-top: 4px; font-size: 8px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .body { padding: 30px 38px 28px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .section-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.5px; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 10px; }
+    .roles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .role { display: flex; gap: 12px; min-height: 104px; padding: 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+    .role-icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 12px; color: var(--green); background: #e9f2e7; font-size: 17px; }
+    .role h3 { margin: 2px 0 5px; font-size: 13px; }
+    .role p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 21px; }
+    .fit-card { padding: 16px; border-radius: 16px; background: #edf2e8; }
+    .fit-card.soft { background: #f0ece4; }
+    .fit-card h2 { margin: 0 0 10px; font-size: 14px; }
+    .checklist { display: grid; gap: 8px; }
+    .checkline { display: flex; align-items: start; gap: 8px; color: #475b50; font-size: 10px; line-height: 1.45; }
+    .checkline b { color: var(--green); }
+    .dot { display: grid; place-items: center; flex: 0 0 17px; height: 17px; border-radius: 50%; color: var(--forest); background: #d9e8d4; font-size: 10px; font-weight: 800; }
+    .bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 20px; padding: 17px 19px; border-radius: 17px; color: white; background: var(--green); }
+    .bottom h2 { margin: 0 0 4px; font-size: 16px; }
+    .bottom p { margin: 0; color: #e4eee6; font-size: 10px; line-height: 1.5; }
+    .contact { flex: 0 0 auto; padding: 10px 12px; border-radius: 10px; color: var(--forest); background: var(--lime); font-size: 10px; font-weight: 800; text-align: center; }
+    .contact small { display: block; margin-top: 3px; font-size: 8px; font-weight: 600; }
+    footer { display: flex; justify-content: space-between; gap: 12px; padding: 0 40px 22px; color: #79867d; font-size: 8px; }
+    @media (max-width: 650px) {
+      body { padding: 10px; }
+      .poster { border-radius: 19px; }
+      .hero { padding: 30px 23px 34px; }
+      .eyebrow { margin-top: 28px; }
+      h1 { letter-spacing: -2px; }
+      .hero p { max-width: 90%; font-size: 13px; }
+      .spots { right: 18px; bottom: 20px; width: 68px; height: 68px; }
+      .spots strong { font-size: 23px; }
+      .body { padding: 23px 15px; }
+      .roles { grid-template-columns: 1fr; }
+      .role { min-height: auto; }
+      .fit { grid-template-columns: 1fr; }
+      .bottom { align-items: start; flex-direction: column; }
+      footer { padding: 0 18px 18px; flex-direction: column; }
+    }
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      body { padding: 0; background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .poster { max-width: none; border-radius: 0; box-shadow: none; }
+      .hero { padding: 28px 36px; }
+      .body { padding: 20px 28px; }
+      .role { min-height: 90px; }
+      .fit { margin-top: 14px; }
+      .bottom { margin-top: 14px; }
+      footer { padding-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <header class="hero">
+      <div class="brand"><span class="mark">✿</span> Bloom Care</div>
+      <div class="eyebrow">Hackathon team · 4 teammate spots</div>
+      <h1>Build care<br>that blooms.</h1>
+      <p>We’re putting together a collaborative team to create a thoughtful maternity-care prototype. Bring your skills, curiosity, and willingness to build together.</p>
+      <div class="spots"><div><strong>4</strong><span>open spots</span></div></div>
+    </header>
+
+    <section class="body">
+      <div class="section-heading">
+        <div><h2>Find your place on the team</h2><p>Roles are flexible—people can pair up and learn across areas.</p></div>
+        <span class="eyebrow" style="margin:0;color:#2f725d">One team · shared goal</span>
+      </div>
+      <div class="roles">
+        <article class="role"><span class="role-icon">📱</span><div><h3>Patient app builder</h3><p>Help shape the patient experience: pregnancy timeline, appointments, daily care, and multilingual-friendly screens.</p></div></article>
+        <article class="role"><span class="role-icon">🩺</span><div><h3>Care-team portal builder</h3><p>Help design staff workflows for appointment requests, patient follow-up, and clear care-team communication.</p></div></article>
+        <article class="role"><span class="role-icon">⚙️</span><div><h3>Backend & integration builder</h3><p>Help connect screens and data through APIs, mock services, and a simple, reliable prototype flow.</p></div></article>
+        <article class="role"><span class="role-icon">🎤</span><div><h3>Product, QA & presentation</h3><p>Help test the experience, organize the demo, tell the story, and present what we built with confidence.</p></div></article>
+      </div>
+
+      <div class="fit">
+        <section class="fit-card">
+          <h2>Useful basics</h2>
+          <div class="checklist">
+            <div class="checkline"><span class="dot">✓</span><span>Can work with <b>VS Code</b> for project tasks.</span></div>
+            <div class="checkline"><span class="dot">✓</span><span>Can use <b>GitHub</b>: branches, pull requests, code review, and merging with the team.</span></div>
+            <div class="checkline"><span class="dot">✓</span><span>Willing to communicate progress, ask questions, and help unblock teammates.</span></div>
+          </div>
+        </section>
+        <section class="fit-card soft">
+          <h2>People skills matter, too</h2>
+          <div class="checklist">
+            <div class="checkline"><span class="dot">✦</span><span>Collaborative, reliable, and respectful of different ideas.</span></div>
+            <div class="checkline"><span class="dot">✦</span><span>Comfortable presenting—or eager to build confidence on stage.</span></div>
+            <div class="checkline"><span class="dot">✦</span><span>Can help the team stay organized and share responsibilities.</span></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="bottom">
+        <div><h2>Interested in joining Bloom Care?</h2><p>Tell us what you enjoy building, your GitHub/portfolio (if you have one), and how you’d like to contribute.</p></div>
+        <div class="contact">Contact: [Your name]<small>[Add your preferred contact]</small></div>
+      </section>
+    </section>
+    <footer><span>Bloom Care · Maternity-care hackathon concept</span><span>Curiosity welcome. Teamwork required.</span></footer>
+  </main>
+</body>
+</html>
