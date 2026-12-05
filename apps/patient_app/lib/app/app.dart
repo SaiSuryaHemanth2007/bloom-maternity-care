@@ -1,8 +1,7 @@
-
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/bloom_theme.dart';
-import '../features/onboarding/presentation/theme_preview_screen.dart';
+import '../features/demo/presentation/bloom_demo_screen.dart';
 
 /// Root application widget for Bloom Maternity Care.
 class BloomApp extends StatelessWidget {
@@ -17,10 +16,9 @@ class BloomApp extends StatelessWidget {
       // Global application themes
       theme: BloomTheme.light,
       darkTheme: BloomTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.light,
 
-      // Temporary design system preview
-      home: const ThemePreviewScreen(),
+      home: const BloomDemoScreen(),
     );
   }
 }

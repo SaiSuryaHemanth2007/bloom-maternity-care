@@ -16,17 +16,18 @@ class BloomTheme {
           seedColor: BloomColors.forest,
           brightness: Brightness.light,
         ).copyWith(
-          primary: BloomColors.forest,
-          onPrimary: BloomColors.white,
-          secondary: BloomColors.sage,
-          onSecondary: BloomColors.charcoal,
-          tertiary: BloomColors.lavender,
-          onTertiary: BloomColors.charcoal,
-          surface: BloomColors.pearl,
-          onSurface: BloomColors.charcoal,
-          error: BloomColors.error,
-          onError: BloomColors.white,
-          outline: BloomColors.border,
+          primary: BloomColors.clinicalNavy,
+          onPrimary: BloomColors.pureWhite,
+          secondary: BloomColors.medicalTeal,
+          onSecondary: BloomColors.pureWhite,
+          tertiary: BloomColors.information,
+          onTertiary: BloomColors.pureWhite,
+          surface: BloomColors.cloudGrey,
+          onSurface: BloomColors.clinicalInk,
+          error: BloomColors.urgent,
+          onError: BloomColors.pureWhite,
+          outline: BloomColors.borderGrey,
+          outlineVariant: BloomColors.borderGrey,
         ),
   );
 
@@ -38,17 +39,18 @@ class BloomTheme {
           seedColor: BloomColors.forest,
           brightness: Brightness.dark,
         ).copyWith(
-          primary: const Color(0xFFA8C8B5),
+          primary: const Color(0xFFA9D7D1),
           onPrimary: BloomColors.darkBackground,
-          secondary: BloomColors.sage,
-          onSecondary: BloomColors.charcoal,
-          tertiary: BloomColors.lavender,
-          onTertiary: BloomColors.charcoal,
+          secondary: const Color(0xFF75C6C4),
+          onSecondary: BloomColors.darkBackground,
+          tertiary: const Color(0xFF98BDF8),
+          onTertiary: BloomColors.darkBackground,
           surface: BloomColors.darkBackground,
           onSurface: BloomColors.darkText,
           error: const Color(0xFFFFB4AB),
           onError: const Color(0xFF690005),
           outline: BloomColors.darkBorder,
+          outlineVariant: BloomColors.darkBorder,
         ),
   );
 
@@ -61,11 +63,17 @@ class BloomTheme {
 
     final Color cardColor = isDark
         ? BloomColors.darkSurface
-        : BloomColors.white;
+        : BloomColors.pureWhite;
 
     final Color secondaryText = isDark
-        ? const Color(0xFFB5C7BB)
-        : BloomColors.textSecondary;
+        ? const Color(0xFFB7C7D1)
+        : BloomColors.secondarySlate;
+    final Color actionColor = isDark
+        ? const Color(0xFF75C6C4)
+        : BloomColors.medicalTeal;
+    final Color onActionColor = isDark
+        ? BloomColors.darkBackground
+        : BloomColors.pureWhite;
 
     return ThemeData(
       useMaterial3: true,
@@ -108,7 +116,7 @@ class BloomTheme {
 
       // App bar
       appBarTheme: AppBarTheme(
-        backgroundColor: colorScheme.surface,
+        backgroundColor: cardColor,
         foregroundColor: colorScheme.onSurface,
         elevation: BloomDimensions.elevationNone,
         scrolledUnderElevation: BloomDimensions.elevationNone,
@@ -125,7 +133,7 @@ class BloomTheme {
         elevation: BloomDimensions.elevationNone,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(BloomDimensions.radiusXl),
+          borderRadius: BorderRadius.circular(BloomDimensions.radiusLg),
           side: BorderSide(color: colorScheme.outline),
         ),
       ),
@@ -133,8 +141,8 @@ class BloomTheme {
       // Primary buttons
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: colorScheme.primary,
-          foregroundColor: colorScheme.onPrimary,
+          backgroundColor: actionColor,
+          foregroundColor: onActionColor,
           minimumSize: const Size(
             BloomDimensions.minTouchTarget,
             BloomDimensions.buttonHeight,
@@ -153,13 +161,13 @@ class BloomTheme {
       // Secondary buttons
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: colorScheme.primary,
+          foregroundColor: actionColor,
           minimumSize: const Size(
             BloomDimensions.minTouchTarget,
             BloomDimensions.buttonHeight,
           ),
           textStyle: BloomTypography.labelLarge,
-          side: BorderSide(color: colorScheme.primary),
+          side: BorderSide(color: actionColor),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(BloomDimensions.radiusLg),
           ),
@@ -169,7 +177,7 @@ class BloomTheme {
       // Text buttons
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: colorScheme.primary,
+          foregroundColor: actionColor,
           minimumSize: const Size(
             BloomDimensions.minTouchTarget,
             BloomDimensions.minTouchTarget,
@@ -204,9 +212,22 @@ class BloomTheme {
       // Bottom navigation
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: cardColor,
-        indicatorColor: isDark ? BloomColors.darkBorder : BloomColors.surface,
+        indicatorColor: isDark ? BloomColors.darkBorder : BloomColors.softAqua,
         height: BloomDimensions.bottomNavHeight,
         elevation: BloomDimensions.elevationNone,
+      ),
+
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: cardColor,
+        indicatorColor: isDark ? BloomColors.darkBorder : BloomColors.softAqua,
+        selectedIconTheme: IconThemeData(color: actionColor),
+        selectedLabelTextStyle: BloomTypography.labelMedium.copyWith(
+          color: actionColor,
+        ),
+        unselectedIconTheme: IconThemeData(color: secondaryText),
+        unselectedLabelTextStyle: BloomTypography.labelMedium.copyWith(
+          color: secondaryText,
+        ),
       ),
 
       // Icons

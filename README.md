@@ -8,6 +8,7 @@ Bloom is a concept for a multilingual pregnancy and postpartum care companion wi
 
 - `pregnancy-care-app.html` — responsive, clickable UI concept for patients and care teams.
 - `pregnancy-care-architecture.html` — proposed system architecture and phased delivery plan.
+- `apps/patient_app/` — Flutter foundation with a responsive synthetic-record review demo; see its README for run instructions and limitations.
 - `docs/hld.html`, `docs/lld.html`, `docs/system-flow.html`, and `docs/references.html` — browser-readable design, workflow, and source views.
 - `docs/team-recruitment.html` — printable/shareable flyer for recruiting four teammates.
 - Starter documentation and app folders for a future Flutter patient app, Next.js care portal, and NestJS API.
