@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="Bloom Clinical light design preview for a maternal care prototype.">
+  <title>Bloom Clinical — Light design preview</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #123047;
+      --ink: #172b3a;
+      --teal: #087f8c;
+      --teal-hover: #066d78;
+      --aqua: #ddf2ef;
+      --canvas: #f5f7fa;
+      --white: #fff;
+      --slate: #526779;
+      --muted: #718394;
+      --border: #d9e2ec;
+      --line: #e8edf2;
+      --success: #0b694a;
+      --success-bg: #e5f3ec;
+      --warning: #744500;
+      --warning-bg: #fff3d6;
+      --urgent: #a61b1b;
+      --urgent-bg: #fde9e7;
+      --shadow: 0 10px 30px rgb(18 48 71 / 5%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+
+    button, select, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+
+    :focus-visible {
+      outline: 3px solid #56b9bf;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 10;
+      top: 10px;
+      left: 10px;
+      padding: 10px 14px;
+      transform: translateY(-160%);
+      border-radius: 9px;
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .shell {
+      width: min(1512px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0 30px 28px;
+    }
+
+    .topbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--teal);
+      background: var(--aqua);
+    }
+
+    .brand-mark svg { width: 27px; height: 27px; }
+    .brand-name { font-size: 22px; font-weight: 750; letter-spacing: -.8px; line-height: 1; }
+    .brand-caption { margin-top: 5px; color: var(--teal); font-size: 9px; font-weight: 750; letter-spacing: 2.2px; text-transform: uppercase; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .role-switch {
+      display: inline-flex;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #edf2f6;
+    }
+
+    .role-switch button {
+      min-height: 38px;
+      padding: 8px 13px;
+      border: 0;
+      border-radius: 9px;
+      color: var(--slate);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .role-switch button[aria-pressed="true"] {
+      color: var(--navy);
+      background: var(--white);
+      box-shadow: 0 1px 5px rgb(18 48 71 / 10%);
+    }
+
+    .language-select {
+      min-height: 42px;
+      padding: 0 34px 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--slate);
+      background-color: var(--white);
+      font-size: 12px;
+    }
+
+    .avatar {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid #cbe8e4;
+      border-radius: 50%;
+      color: var(--teal);
+      background: var(--aqua);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 26px;
+      padding-top: 26px;
+    }
+
+    .sidebar {
+      align-self: start;
+      position: sticky;
+      top: 20px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-label {
+      padding: 12px 10px 8px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 1.15px;
+      text-transform: uppercase;
+    }
+
+    .side-nav { display: grid; gap: 4px; }
+
+    .side-nav a {
+      display: flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      color: var(--slate);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .side-nav a:hover { color: var(--navy); background: #f4f7fa; }
+    .side-nav a[aria-current="page"] { color: var(--teal); background: #eaf6f5; }
+    .nav-icon { display: grid; width: 22px; place-items: center; font-size: 16px; }
+
+    .sidebar-note {
+      margin-top: 20px;
+      padding: 13px;
+      border: 1px solid #e4edf2;
+      border-radius: 13px;
+      background: #f7fafc;
+    }
+
+    .sidebar-note strong { display: block; color: var(--navy); font-size: 11px; }
+    .sidebar-note p { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+
+    main { min-width: 0; }
+    .view[hidden] { display: none; }
+
+    .page-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 1px 2px 19px;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 7px 0 4px;
+      color: var(--navy);
+      font-size: clamp(25px, 2.5vw, 33px);
+      font-weight: 720;
+      letter-spacing: -1.15px;
+      line-height: 1.15;
+    }
+
+    .page-heading p { margin: 0; color: var(--slate); font-size: 13px; line-height: 1.5; }
+
+    .stage-chip, .status-chip, .small-chip {
+      display: inline-flex;
+      min-height: 28px;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .stage-chip { border: 1px solid #cbe8e4; color: var(--teal); background: #f4fbfa; }
+    .status-chip { color: var(--warning); background: var(--warning-bg); }
+    .small-chip { color: var(--slate); background: #edf2f6; }
+    .status-chip.success { color: var(--success); background: var(--success-bg); }
+    .status-chip.urgent { color: var(--urgent); background: var(--urgent-bg); }
+
+    .prototype-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border: 1px solid #d5e6f4;
+      border-radius: 12px;
+      color: #355a78;
+      background: #f0f7fc;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .prototype-banner strong { color: var(--navy); }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .span-8 { grid-column: span 8; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+
+    .card-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 { margin: 0; color: var(--navy); font-size: 14px; letter-spacing: -.2px; }
+    .card-heading p { margin: 5px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+
+    .pregnancy-card {
+      min-height: 196px;
+      overflow: hidden;
+      position: relative;
+      border: 0;
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .pregnancy-card::after {
+      width: 210px;
+      height: 210px;
+      position: absolute;
+      top: -110px;
+      right: -54px;
+      border: 1px solid rgb(255 255 255 / 13%);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 24px rgb(255 255 255 / 3%), 0 0 0 50px rgb(255 255 255 / 2%);
+      pointer-events: none;
+    }
+
+    .pregnancy-card .card-heading { position: relative; z-index: 1; }
+    .pregnancy-card h2 { color: #d9eeef; font-size: 12px; font-weight: 600; }
+    .week-number { margin: 19px 0 5px; font-size: 31px; font-weight: 730; letter-spacing: -1px; }
+    .pregnancy-card p { margin: 0; color: #d3e2e8; font-size: 11px; }
+    .progress-track { height: 7px; margin: 18px 0 8px; overflow: hidden; border-radius: 8px; background: #536978; }
+    .progress-track span { display: block; width: 64%; height: 100%; border-radius: inherit; background: #5fc7bd; }
+    .progress-label { display: flex; justify-content: space-between; color: #d3e2e8; font-size: 9px; }
+
+    .appointment-row, .care-team-row, .record-row, .queue-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .appointment-row:first-of-type, .care-team-row:first-of-type, .record-row:first-of-type, .queue-row:first-of-type { border-top: 0; }
+
+    .icon-box {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--teal);
+      background: #eaf6f5;
+      font-size: 16px;
+    }
+
+    .row-copy { min-width: 0; flex: 1; }
+    .row-copy strong { display: block; color: var(--ink); font-size: 11px; }
+    .row-copy small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.4; }
+
+    .button {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--teal);
+      background: var(--white);
+      font-size: 10px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .button:hover { border-color: var(--teal); background: #f5fbfa; }
+    .button.primary { border-color: var(--teal); color: var(--white); background: var(--teal); }
+    .button.primary:hover { background: var(--teal-hover); }
+
+    .shortcut-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .shortcut {
+      min-height: 92px;
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--navy);
+      background: #fff;
+      text-decoration: none;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+
+    .shortcut:hover { transform: translateY(-1px); border-color: #9dcfcb; }
+    .shortcut-icon { color: var(--teal); font-size: 17px; }
+    .shortcut strong { font-size: 10px; }
+    .shortcut small { color: var(--muted); font-size: 9px; line-height: 1.35; }
+
+    .list { margin: 0; padding: 0; list-style: none; }
+    .list li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+    .list li:first-child { border-top: 0; }
+    .list-marker { display: grid; width: 20px; height: 20px; flex: 0 0 auto; place-items: center; border: 1px solid #cbe8e4; border-radius: 7px; color: var(--teal); background: #f5fbfa; font-size: 10px; }
+    .list-copy strong { display: block; font-size: 10px; }
+    .list-copy small { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; line-height: 1.4; }
+
+    .record-value { color: var(--navy); font-size: 11px; font-weight: 700; }
+    .record-source { color: var(--muted); font-size: 9px; }
+    .missing { color: var(--warning); font-size: 10px; font-weight: 650; }
+
+    .assistant-card { background: #fbfdfd; }
+    .assistant-intro { margin: 0 0 12px; color: var(--slate); font-size: 10px; line-height: 1.55; }
+    .assistant-message {
+      padding: 12px;
+      border: 1px solid #dcece9;
+      border-radius: 4px 13px 13px 13px;
+      color: var(--ink);
+      background: #f0f8f7;
+      font-size: 10px;
+      line-height: 1.55;
+    }
+
+    .source-note { display: flex; align-items: flex-start; gap: 7px; margin-top: 10px; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .assistant-form { display: flex; gap: 7px; margin-top: 12px; }
+    .assistant-form input { width: 100%; min-width: 0; min-height: 39px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--ink); background: var(--white); font-size: 10px; }
+    .assistant-form input::placeholder { color: #8595a3; }
+    .inline-notice { min-height: 18px; margin: 8px 0 0; color: var(--teal); font-size: 9px; line-height: 1.4; }
+
+    .urgent-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px;
+      border: 1px solid #f0d7d4;
+      border-radius: 12px;
+      color: #70413e;
+      background: #fff9f8;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .urgent-note strong { display: block; margin-bottom: 3px; color: var(--urgent); font-size: 11px; }
+    .urgent-symbol { color: var(--urgent); font-size: 15px; }
+
+    .staff-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 15px; }
+    .metric-card { padding: 15px; border: 1px solid var(--border); border-radius: 14px; background: var(--white); box-shadow: var(--shadow); }
+    .metric-label { color: var(--muted); font-size: 10px; }
+    .metric-value { margin-top: 9px; color: var(--navy); font-size: 23px; font-weight: 730; letter-spacing: -.6px; }
+    .metric-note { margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .staff-columns { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr); gap: 15px; }
+    .queue-row { align-items: flex-start; }
+    .queue-badge { margin-left: auto; }
+    .record-detail { margin-top: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfd; }
+    .detail-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .detail-header strong { color: var(--navy); font-size: 11px; }
+    .detail-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 10px; }
+    .detail-line span:first-child { color: var(--slate); }
+    .detail-line span:last-child { color: var(--navy); font-weight: 650; text-align: right; }
+    .staff-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 20px 2px 0;
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1120px) {
+      .shell { padding-right: 20px; padding-left: 20px; }
+      .workspace { grid-template-columns: 190px minmax(0, 1fr); gap: 17px; }
+      .span-8, .span-7, .span-6, .span-5 { grid-column: span 12; }
+      .span-4 { grid-column: span 6; }
+    }
+
+    @media (max-width: 760px) {
+      .shell { padding: 0 14px 18px; }
+      .topbar { min-height: 68px; gap: 10px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .brand-name { font-size: 20px; }
+      .brand-caption { font-size: 8px; letter-spacing: 1.7px; }
+      .topbar-actions { gap: 7px; }
+      .role-switch button { min-height: 34px; padding: 7px 9px; font-size: 10px; }
+      .language-select { width: 70px; min-height: 37px; padding-left: 8px; font-size: 10px; }
+      .avatar { width: 35px; height: 35px; }
+      .workspace { display: block; padding-top: 19px; }
+      .sidebar { position: static; margin-bottom: 18px; padding: 6px; }
+      .sidebar-label, .sidebar-note { display: none; }
+      .side-nav { display: flex; justify-content: space-around; gap: 2px; }
+      .side-nav a { min-height: 48px; align-items: center; flex: 1; flex-direction: column; justify-content: center; gap: 3px; padding: 5px 2px; font-size: 8px; text-align: center; }
+      .nav-icon { width: auto; font-size: 15px; }
+      .page-heading { align-items: flex-start; margin-bottom: 15px; }
+      .page-heading p { font-size: 11px; }
+      h1 { font-size: 25px; }
+      .stage-chip { min-height: 26px; padding: 5px 8px; font-size: 9px; }
+      .card { padding: 15px; }
+      .span-4 { grid-column: span 12; }
+      .shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .staff-summary { grid-template-columns: 1fr; gap: 8px; }
+      .metric-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; padding: 12px; }
+      .metric-value { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+      .metric-note { grid-column: 1; }
+      .staff-columns { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+
+    @media (max-width: 430px) {
+      .brand { gap: 7px; }
+      .brand-mark { width: 33px; height: 33px; }
+      .brand-name { font-size: 18px; }
+      .brand-caption { letter-spacing: 1.3px; }
+      .role-switch { gap: 0; }
+      .role-switch button { padding: 6px 7px; font-size: 9px; }
+      .topbar-actions { gap: 5px; }
+      .page-heading { flex-direction: column; gap: 9px; }
+      .pregnancy-card { min-height: 180px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Bloom Maternity Care home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 26c-1.6-5.8-8.8-7-8.8-13.2 0-3.1 2.4-5.4 5.2-5.4 2.2 0 3.6 1.5 3.6 4.1 0-2.6 1.4-4.1 3.6-4.1 2.8 0 5.2 2.3 5.2 5.4C24.8 19 17.6 20.2 16 26Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 12v15M11.5 17.5 16 21l4.5-3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">bloom.</span>
+          <span class="brand-caption">Maternity care</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="role-switch" role="group" aria-label="Preview workspace">
+          <button type="button" data-view-button="mother" aria-pressed="true">Bloom Mother</button>
+          <button type="button" data-view-button="care" aria-pressed="false">Bloom Care</button>
+        </div>
+        <label class="sr-only" for="language">Preview language</label>
+        <select class="language-select" id="language" aria-label="Preview language">
+          <option>English</option>
+          <option>తెలుగు</option>
+          <option>हिन्दी</option>
+        </select>
+        <div class="avatar" aria-label="Demo profile: Ananya">AN</div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-label">Your care</div>
+        <nav class="side-nav" id="patient-nav" aria-label="Patient navigation">
+          <a href="#overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span></a>
+          <a href="#care-plan"><span class="nav-icon" aria-hidden="true">♡</span><span>Care plan</span></a>
+          <a href="#records"><span class="nav-icon" aria-hidden="true">▤</span><span>Records</span></a>
+          <a href="#assistant"><span class="nav-icon" aria-hidden="true">✦</span><span>Ask Bloom</span></a>
+        </nav>
+        <nav class="side-nav" id="care-nav" aria-label="Care team navigation" hidden>
+          <a href="#care-overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span></a>
+          <a href="#review-queue"><span class="nav-icon" aria-hidden="true">▤</span><span>Review queue</span></a>
+          <a href="#case-record"><span class="nav-icon" aria-hidden="true">♡</span><span>Case details</span></a>
+        </nav>
+        <div class="sidebar-note">
+          <strong>Prototype workspace</strong>
+          <p>Illustrative screens only. No account, clinical service, or live contact is connected.</p>
+        </div>
+      </aside>
+
+      <main id="main">
+        <section class="view" id="mother-view" aria-labelledby="mother-title">
+          <div class="page-heading" id="overview">
+            <div>
+              <div class="eyebrow">Your maternity care</div>
+              <h1 id="mother-title">Good morning, Ananya</h1>
+              <p>A clear view of your care journey, all in one place.</p>
+            </div>
+            <span class="stage-chip">● &nbsp; 28 weeks · demo profile</span>
+          </div>
+
+          <div class="prototype-banner" role="note">
+            <span aria-hidden="true">ⓘ</span>
+            <span><strong>Research preview · synthetic information only.</strong> This design is not a medical service. No real patient record, appointment, or clinician connection is used.</span>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="card pregnancy-card span-8" aria-labelledby="pregnancy-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="pregnancy-title">Pregnancy progress</h2>
+                  <div class="week-number">Week 28</div>
+                  <p>Illustrative stage · confirm details with your care team</p>
+                </div>
+                <span class="small-chip" style="color:#e4f6f2;background:#ffffff1a">Third trimester</span>
+              </div>
+              <div class="progress-track" role="img" aria-label="Illustrative pregnancy timeline at week 28">
+                <span></span>
+              </div>
+              <div class="progress-label"><span>Journey overview</span><span>Illustrative only</span></div>
+            </section>
+
+            <section class="card span-4" aria-labelledby="appointment-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="appointment-title">Next appointment</h2>
+                  <p>Stay connected to your care plan</p>
+                </div>
+                <span class="icon-box" aria-hidden="true">▦</span>
+              </div>
+              <div class="appointment-row">
+                <span class="icon-box" aria-hidden="true">♡</span>
+                <span class="row-copy">
+                  <strong>Routine antenatal visit</strong>
+                  <small>Demo appointment · not booked</small>
+                </span>
+              </div>
+              <a class="button" href="#care-plan">View care plan <span aria-hidden="true">→</span></a>
+            </section>
+
+            <section class="card span-12" aria-labelledby="shortcuts-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="shortcuts-title">Your care, made easier</h2>
+                  <p>Quick access to the parts of your journey that matter.</p>
+                </div>
+              </div>
+              <div class="shortcut-grid">
+                <a class="shortcut" href="#records"><span class="shortcut-icon" aria-hidden="true">▤</span><strong>Health records</strong><small>Review your information</small></a>
+                <a class="shortcut" href="#care-plan"><span class="shortcut-icon" aria-hidden="true">▦</span><strong>Appointments</strong><small>See your care plan</small></a>
+                <a class="shortcut" href="#assistant"><span class="shortcut-icon" aria-hidden="true">✦</span><strong>Ask Bloom</strong><small>Evidence-led information</small></a>
+                <a class="shortcut" href="#care-team"><span class="shortcut-icon" aria-hidden="true">♧</span><strong>Care team</strong><small>Human support matters</small></a>
+              </div>
+            </section>
+
+            <section class="card span-6" id="care-plan" aria-labelledby="care-plan-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="care-plan-title">Care plan</h2>
+                  <p>Example items · follow the plan agreed with your clinician</p>
+                </div>
+                <span class="small-chip">Preview</span>
+              </div>
+              <ul class="list">
+                <li><span class="list-marker" aria-hidden="true">✓</span><span class="list-copy"><strong>Prepare questions for your next visit</strong><small>A simple way to make the most of your appointment.</small></span></li>
+                <li><span class="list-marker" aria-hidden="true">＋</span><span class="list-copy"><strong>Review your saved care information</strong><small>Only share records with people you choose.</small></span></li>
+                <li><span class="list-marker" aria-hidden="true">♡</span><span class="list-copy"><strong>Check in with yourself</strong><small>Optional wellbeing support, not a diagnosis.</small></span></li>
+              </ul>
+            </section>
+
+            <section class="card span-6" id="records" aria-labelledby="records-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="records-title">Health record overview</h2>
+                  <p>Synthetic example · BLOOM-SYN-001</p>
+                </div>
+                <span class="status-chip">Review sample</span>
+              </div>
+              <div class="record-row"><span class="row-copy"><strong>Gestational age</strong><small class="record-source">Source · page 1, line 2</small></span><span class="record-value">28 weeks</span></div>
+              <div class="record-row"><span class="row-copy"><strong>Blood pressure</strong><small class="record-source">Source · page 1, line 3</small></span><span class="record-value">118/76 mmHg</span></div>
+              <div class="record-row"><span class="row-copy"><strong>Blood group</strong><small class="record-source">Source · page 1, line 5</small></span><span class="missing">Not documented</span></div>
+              <div class="source-note"><span aria-hidden="true">ⓘ</span><span>Missing information stays missing; this preview does not infer a value or interpret results.</span></div>
+            </section>
+
+            <section class="card assistant-card span-7" id="assistant" aria-labelledby="assistant-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="assistant-title">Ask Bloom</h2>
+                  <p>Information support with a clear path to human care</p>
+                </div>
+                <span class="icon-box" aria-hidden="true">✦</span>
+              </div>
+              <p class="assistant-intro">The intended assistant uses reviewed maternal-care sources and shows where information comes from.</p>
+              <div class="assistant-message">This visual preview has no approved medical library or AI connection. It will not generate a health answer.</div>
+              <div class="source-note"><span aria-hidden="true">▤</span><span>Sources: not connected in this preview · Human support remains important.</span></div>
+              <form class="assistant-form" id="assistant-form">
+                <label class="sr-only" for="question">Ask a question</label>
+                <input id="question" type="text" placeholder="Type a question (preview only)" autocomplete="off">
+                <button class="button primary" type="submit">Ask</button>
+              </form>
+              <p class="inline-notice" id="assistant-notice" aria-live="polite"></p>
+            </section>
+
+            <section class="card span-5" id="care-team" aria-labelledby="care-team-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="care-team-title">Your care team</h2>
+                  <p>Human support is part of good care.</p>
+                </div>
+                <span class="icon-box" aria-hidden="true">♧</span>
+              </div>
+              <div class="care-team-row">
+                <span class="avatar" aria-hidden="true">CT</span>
+                <span class="row-copy"><strong>Care-team connection</strong><small>Not connected in this research preview</small></span>
+              </div>
+              <div class="source-note"><span aria-hidden="true">ⓘ</span><span>No message has been sent and no clinician is monitoring this screen.</span></div>
+            </section>
+
+            <section class="card span-12" aria-labelledby="urgent-title">
+              <div class="urgent-note">
+                <span class="urgent-symbol" aria-hidden="true">!</span>
+                <div><strong id="urgent-title">Need urgent help?</strong>This preview has no verified local emergency contacts. In a real deployment, this area must show locally verified options and must never depend on the AI assistant.</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="care-view" aria-labelledby="care-title" hidden>
+          <div class="page-heading" id="care-overview">
+            <div>
+              <div class="eyebrow">Care-team workspace</div>
+              <h1 id="care-title">Review with confidence</h1>
+              <p>Clear source context for every synthetic record in this preview.</p>
+            </div>
+            <span class="stage-chip">Demo workspace · synthetic only</span>
+          </div>
+
+          <div class="prototype-banner" role="note">
+            <span aria-hidden="true">ⓘ</span>
+            <span><strong>Not a clinical system.</strong> Role switching is visual only. There are no real accounts, patient records, or saved review actions.</span>
+          </div>
+
+          <div class="staff-summary" aria-label="Demo queue summary">
+            <div class="metric-card"><div class="metric-label">Sample record</div><div class="metric-value">01</div><div class="metric-note">Synthetic fixture only</div></div>
+            <div class="metric-card"><div class="metric-label">Fields needing review</div><div class="metric-value">02</div><div class="metric-note">Missing values are explicit</div></div>
+            <div class="metric-card"><div class="metric-label">Care requests</div><div class="metric-value">01</div><div class="metric-note">Local demo state only</div></div>
+          </div>
+
+          <div class="staff-columns">
+            <section class="card" id="review-queue" aria-labelledby="queue-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="queue-title">Review queue</h2>
+                  <p>Example case requiring a human review</p>
+                </div>
+                <span class="status-chip">1 sample</span>
+              </div>
+              <div class="queue-row">
+                <span class="avatar" aria-hidden="true">S1</span>
+                <span class="row-copy"><strong>BLOOM-SYN-001</strong><small>28 weeks · source-linked record</small></span>
+                <span class="status-chip queue-badge">Pending</span>
+              </div>
+              <div class="source-note"><span aria-hidden="true">ⓘ</span><span>Queue status is illustrative. This preview does not send, assign, or store a request.</span></div>
+            </section>
+
+            <section class="card" id="case-record" aria-labelledby="case-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="case-title">Record details</h2>
+                  <p>BLOOM-SYN-001 · synthetic source</p>
+                </div>
+                <span class="small-chip">Page 1</span>
+              </div>
+              <div class="record-detail">
+                <div class="detail-header"><strong>Extracted facts</strong><span class="small-chip">Verify against source</span></div>
+                <div class="detail-line"><span>Gestational age</span><span>28 weeks · line 2</span></div>
+                <div class="detail-line"><span>Blood pressure</span><span>118/76 mmHg · line 3</span></div>
+                <div class="detail-line"><span>Blood group</span><span class="missing">Not documented · line 5</span></div>
+                <div class="detail-line"><span>Follow-up date</span><span class="missing">Not documented · line 6</span></div>
+              </div>
+              <div class="staff-actions">
+                <button class="button" type="button" id="review-button">Mark reviewed · preview</button>
+                <span class="inline-notice" id="review-notice" aria-live="polite"></span>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="source-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="source-title">Source and provenance</h2>
+                  <p>Keep source context visible during review.</p>
+                </div>
+                <span class="icon-box" aria-hidden="true">▤</span>
+              </div>
+              <div class="record-detail">
+                <div class="detail-line"><span>Record ID</span><span>BLOOM-SYN-001</span></div>
+                <div class="detail-line"><span>Source type</span><span>Synthetic text fixture</span></div>
+                <div class="detail-line"><span>Clinical review</span><span>Not performed</span></div>
+                <div class="detail-line"><span>External connection</span><span>None</span></div>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="staff-safety-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="staff-safety-title">Safety and handoff</h2>
+                  <p>Human review is not an automated clinical decision.</p>
+                </div>
+                <span class="status-chip urgent">Preview</span>
+              </div>
+              <p class="assistant-intro">A production workflow would require clinician-approved routing, staffed response expectations, consent-aware access, and an auditable handoff. None are connected here.</p>
+            </section>
+          </div>
+        </section>
+
+        <footer>
+          <span>Bloom Clinical · light design exploration</span>
+          <span>Static HTML preview · synthetic information · not for clinical use</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <style>
+    .sr-only {
+      width: 1px;
+      height: 1px;
+      position: absolute;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+  </style>
+  <script>
+    const viewButtons = document.querySelectorAll("[data-view-button]");
+    const patientView = document.getElementById("mother-view");
+    const careView = document.getElementById("care-view");
+    const patientNav = document.getElementById("patient-nav");
+    const careNav = document.getElementById("care-nav");
+
+    for (const button of viewButtons) {
+      button.addEventListener("click", () => {
+        const showCare = button.dataset.viewButton === "care";
+        patientView.hidden = showCare;
+        careView.hidden = !showCare;
+        patientNav.hidden = showCare;
+        careNav.hidden = !showCare;
+        for (const viewButton of viewButtons) {
+          viewButton.setAttribute("aria-pressed", String(viewButton === button));
+        }
+        document.getElementById(showCare ? "care-title" : "mother-title").focus?.();
+      });
+    }
+
+    document.getElementById("mother-title").setAttribute("tabindex", "-1");
+    document.getElementById("care-title").setAttribute("tabindex", "-1");
+
+    document.getElementById("assistant-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.getElementById("assistant-notice").textContent =
+        "Preview only: no AI or approved medical sources are connected.";
+    });
+
+    document.getElementById("review-button").addEventListener("click", () => {
+      document.getElementById("review-notice").textContent =
+        "Not saved — this is a visual preview.";
+    });
+
+    document.getElementById("language").addEventListener("change", () => {
+      document.getElementById("assistant-notice").textContent =
+        "Language selector shown for design review; this preview's content remains English.";
+    });
+  </script>
+</body>
+</html>
