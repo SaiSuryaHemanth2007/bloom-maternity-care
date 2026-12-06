@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/bloom_colors.dart';
 import '../../demo/data/demo_workflow.dart';
@@ -14,20 +14,33 @@ class DemoLoginScreen extends StatefulWidget {
 }
 
 class _DemoLoginScreenState extends State<DemoLoginScreen> {
-  final _formKey = GlobalKey<FormState>();
+  final _usernameController = TextEditingController();
+  final _passwordController = TextEditingController();
+  bool _submitted = false;
   BloomDemoRole _role = BloomDemoRole.mother;
   bool _hidePassword = true;
 
-  String? _required(String? value) {
-    return value == null || value.trim().isEmpty
+  @override
+  void dispose() {
+    _usernameController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  String? _errorFor(TextEditingController controller) {
+    return _submitted && controller.text.trim().isEmpty
         ? 'Enter any demo value'
         : null;
   }
 
   void _signIn() {
-    if (!_formKey.currentState!.validate()) return;
+    setState(() => _submitted = true);
+    if (_usernameController.text.trim().isEmpty ||
+        _passwordController.text.trim().isEmpty) {
+      return;
+    }
     FocusScope.of(context).unfocus();
-    // Inputs are deliberately not read, transmitted, or persisted.
+    // Inputs are checked only for emptiness, never transmitted or persisted.
     widget.onSignIn(_role);
   }
 
@@ -146,9 +159,7 @@ class _DemoLoginScreenState extends State<DemoLoginScreen> {
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(color: BloomColors.borderGrey),
                         ),
-                        child: Form(
-                          key: _formKey,
-                          child: Column(
+                        child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Text('Sign in as', style: text.titleMedium),
@@ -172,22 +183,28 @@ class _DemoLoginScreenState extends State<DemoLoginScreen> {
                                 subtitle: 'Community care and records',
                               ),
                               const SizedBox(height: 12),
-                              TextFormField(
+                              TextField(
                                 key: const ValueKey('demo-login-id'),
-                                decoration: const InputDecoration(
+                                controller: _usernameController,
+                                decoration: InputDecoration(
+                                  errorText: _errorFor(_usernameController),
                                   labelText: 'Demo username',
                                   hintText: 'e.g. demo',
-                                  prefixIcon: Icon(Icons.person_outline),
+                                  prefixIcon: const Icon(Icons.person_outline),
                                 ),
                                 textInputAction: TextInputAction.next,
                                 autocorrect: false,
                                 enableSuggestions: false,
-                                validator: _required,
+                                onChanged: (_) {
+                                  if (_submitted) setState(() {});
+                                },
                               ),
                               const SizedBox(height: 12),
-                              TextFormField(
+                              TextField(
                                 key: const ValueKey('demo-login-password'),
+                                controller: _passwordController,
                                 decoration: InputDecoration(
+                                  errorText: _errorFor(_passwordController),
                                   labelText: 'Demo password',
                                   prefixIcon: const Icon(Icons.lock_outline),
                                   suffixIcon: IconButton(
@@ -208,8 +225,10 @@ class _DemoLoginScreenState extends State<DemoLoginScreen> {
                                 autocorrect: false,
                                 enableSuggestions: false,
                                 textInputAction: TextInputAction.done,
-                                onFieldSubmitted: (_) => _signIn(),
-                                validator: _required,
+                                onSubmitted: (_) => _signIn(),
+                                onChanged: (_) {
+                                  if (_submitted) setState(() {});
+                                },
                               ),
                               const SizedBox(height: 18),
                               FilledButton.icon(
@@ -219,7 +238,6 @@ class _DemoLoginScreenState extends State<DemoLoginScreen> {
                                 label: const Text('Sign in'),
                               ),
                             ],
-                          ),
                         ),
                       ),
                       const SizedBox(height: 16),

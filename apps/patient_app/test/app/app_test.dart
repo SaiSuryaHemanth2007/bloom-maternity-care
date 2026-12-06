@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:bloom_maternity/app/app.dart';
@@ -14,6 +14,8 @@ void main() {
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     await tester.pumpWidget(const BloomApp());
     await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(TextField), findsNWidgets(2));
     final context = tester.element(find.byType(DemoLoginScreen));
     expect(Theme.of(context).brightness, Brightness.light);
   });
@@ -51,7 +53,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('demo-sign-out')));
       await tester.pumpAndSettle();
       expect(find.byType(DemoLoginScreen), findsOneWidget);
-      expect(tester.widget<TextFormField>(id).controller?.text ?? '', isEmpty);
+      expect(tester.widget<TextField>(id).controller?.text ?? '', isEmpty);
       expect(find.byType(BloomDemoScreen), findsNothing);
     });
   }
