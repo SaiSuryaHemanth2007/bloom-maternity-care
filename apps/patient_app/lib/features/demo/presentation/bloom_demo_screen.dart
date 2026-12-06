@@ -8,7 +8,14 @@ import '../../../shared/widgets/bloom_button.dart';
 import '../data/demo_workflow.dart';
 
 class BloomDemoScreen extends StatefulWidget {
-  const BloomDemoScreen({super.key, this.initialRole = BloomDemoRole.mother});
+  const BloomDemoScreen({
+    super.key,
+    this.initialRole = BloomDemoRole.mother,
+    this.onSignOut,
+  });
+
+  /// When launched from the prototype login, switch roles by signing out.
+  final VoidCallback? onSignOut;
 
   final BloomDemoRole initialRole;
 
@@ -152,7 +159,15 @@ class _BloomDemoScreenState extends State<BloomDemoScreen> {
       children: [
         _buildLanguageSelector(),
         const SizedBox(width: BloomDimensions.spacingSm),
-        _buildRoleSelector(),
+        if (widget.onSignOut == null)
+          _buildRoleSelector()
+        else
+          IconButton(
+            key: const ValueKey('demo-sign-out'),
+            tooltip: 'Sign out',
+            onPressed: widget.onSignOut,
+            icon: const Icon(Icons.logout),
+          ),
       ],
     );
 
