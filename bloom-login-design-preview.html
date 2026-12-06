@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>Bloom Clinical — Welcome screen design</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #123047;
+      --ink: #172b3a;
+      --teal: #087f8c;
+      --teal-dark: #066d78;
+      --aqua: #ddf2ef;
+      --canvas: #f5f7fa;
+      --white: #fff;
+      --slate: #526779;
+      --muted: #718394;
+      --border: #d9e2ec;
+      --line: #e8edf2;
+      --info-bg: #f0f7fc;
+      --info-border: #d5e6f4;
+      --info-ink: #355a78;
+      --shadow: 0 18px 48px rgb(18 48 71 / 7%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 0;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgb(221 242 239 / 55%), transparent 34rem),
+        var(--canvas);
+    }
+
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+
+    :focus-visible {
+      outline: 3px solid #56b9bf;
+      outline-offset: 3px;
+    }
+
+    .page {
+      width: min(1320px, 100%);
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      margin: 0 auto;
+      padding: 0 34px;
+    }
+
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid rgb(217 226 236 / 80%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--teal);
+      background: var(--aqua);
+    }
+
+    .brand-mark svg { width: 28px; height: 28px; }
+    .brand-title { font-size: 22px; font-weight: 760; letter-spacing: -.8px; line-height: 1; }
+    .brand-subtitle { margin-top: 5px; color: var(--teal); font-size: 9px; font-weight: 750; letter-spacing: 2.2px; text-transform: uppercase; }
+
+    .language {
+      min-height: 42px;
+      padding: 0 34px 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--slate);
+      background-color: var(--white);
+      font-size: 12px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(420px, .94fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 54px);
+      padding: 38px 0;
+    }
+
+    .intro {
+      min-height: 620px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(30px, 4vw, 54px);
+      border: 1px solid #dcece9;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 75% 38%, rgb(255 255 255 / 90%) 0, rgb(255 255 255 / 0%) 48%),
+        linear-gradient(145deg, #f7fcfb 2%, #e8f6f3 60%, #d7eee9 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .intro::before, .intro::after {
+      position: absolute;
+      z-index: 0;
+      border: 1px solid rgb(8 127 140 / 11%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .intro::before {
+      width: 390px;
+      height: 390px;
+      right: -165px;
+      bottom: 30px;
+      box-shadow: 0 0 0 26px rgb(8 127 140 / 3%), 0 0 0 54px rgb(8 127 140 / 2%);
+    }
+
+    .intro::after {
+      width: 270px;
+      height: 270px;
+      right: -92px;
+      bottom: 90px;
+      background: rgb(255 255 255 / 13%);
+    }
+
+    .intro-top, .intro-copy, .feature-row { position: relative; z-index: 1; }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--navy);
+    }
+
+    .hero-brand .brand-mark { width: 58px; height: 58px; border-radius: 18px; }
+    .hero-brand .brand-mark svg { width: 37px; height: 37px; }
+    .hero-brand .brand-title { font-size: clamp(31px, 3.4vw, 43px); letter-spacing: -1.7px; }
+    .hero-brand .brand-subtitle { margin-top: 7px; font-size: 10px; letter-spacing: 3.3px; }
+
+    .hero-copy { max-width: 450px; margin-top: clamp(50px, 7vw, 88px); }
+    .eyebrow { color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
+    h1 { margin: 12px 0 12px; color: var(--navy); font-size: clamp(36px, 4vw, 52px); font-weight: 740; letter-spacing: -2px; line-height: 1.08; }
+    .hero-copy p { max-width: 430px; margin: 0; color: var(--slate); font-size: 15px; line-height: 1.7; }
+
+    .illustration {
+      width: 172px;
+      height: 172px;
+      position: absolute;
+      right: 12%;
+      bottom: 25%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgb(8 127 140 / 16%);
+      border-radius: 50%;
+      color: var(--teal);
+      background: rgb(255 255 255 / 55%);
+    }
+
+    .illustration svg { width: 100px; height: 100px; }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 38px;
+    }
+
+    .feature {
+      min-height: 115px;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 8px;
+      border: 1px solid rgb(255 255 255 / 80%);
+      border-radius: 16px;
+      text-align: center;
+      background: rgb(255 255 255 / 58%);
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--teal);
+      background: var(--white);
+      font-size: 19px;
+    }
+
+    .feature strong { max-width: 120px; color: var(--navy); font-size: 10px; line-height: 1.4; }
+
+    .welcome-card {
+      padding: clamp(26px, 3vw, 42px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-heading { margin: 0 0 5px; color: var(--navy); font-size: clamp(27px, 3vw, 36px); letter-spacing: -1.1px; }
+    .welcome-subtitle { margin: 0 0 25px; color: var(--slate); font-size: 13px; line-height: 1.5; }
+
+    .role-list { display: grid; gap: 11px; }
+
+    .role-option {
+      min-height: 82px;
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) 22px;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      color: var(--ink);
+      text-align: left;
+      background: var(--white);
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+
+    .role-option:hover { border-color: #9dcfcb; background: #fbfefe; }
+
+    .role-option[aria-checked="true"] {
+      border: 1.5px solid var(--teal);
+      background: #f0faf8;
+      box-shadow: 0 0 0 2px rgb(8 127 140 / 8%);
+    }
+
+    .role-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; color: var(--teal); background: #eaf6f5; }
+    .role-icon svg { width: 24px; height: 24px; }
+    .role-copy strong { display: block; color: var(--navy); font-size: 12px; }
+    .role-copy small { display: block; margin-top: 4px; color: var(--slate); font-size: 10px; line-height: 1.4; }
+
+    .radio {
+      width: 19px;
+      height: 19px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #aeb9c3;
+      border-radius: 50%;
+    }
+
+    .role-option[aria-checked="true"] .radio { border-color: var(--teal); }
+    .role-option[aria-checked="true"] .radio::after { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); content: ""; }
+
+    .continue {
+      width: 100%;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 13px;
+      color: var(--white);
+      background: var(--teal);
+      font-size: 13px;
+      font-weight: 750;
+      box-shadow: 0 7px 16px rgb(8 127 140 / 17%);
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .continue:hover { transform: translateY(-1px); background: var(--teal-dark); }
+    .continue svg { width: 18px; height: 18px; }
+
+    .demo-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 15px 0 17px;
+      color: var(--slate);
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .demo-note svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .separator { height: 1px; background: var(--line); }
+
+    .privacy-links {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .privacy-links a { color: var(--teal); text-decoration: none; }
+    .privacy-links a:hover { text-decoration: underline; }
+
+    .selection-message {
+      min-height: 18px;
+      margin: 10px 0 0;
+      color: var(--teal-dark);
+      font-size: 10px;
+      text-align: center;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 16px 0 20px;
+      border-top: 1px solid rgb(217 226 236 / 80%);
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 940px) {
+      .page { padding: 0 20px; }
+      main { grid-template-columns: minmax(0, .9fr) minmax(370px, 1fr); gap: 20px; }
+      .intro { min-height: 590px; padding: 28px; }
+      .illustration { width: 135px; height: 135px; right: 8%; bottom: 30%; }
+      .illustration svg { width: 80px; height: 80px; }
+      .feature-row { gap: 7px; }
+      .feature { min-height: 100px; }
+      .welcome-card { padding: 26px; }
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 0 15px; }
+      .topbar { min-height: 68px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand-title { font-size: 20px; }
+      .brand-subtitle { font-size: 8px; letter-spacing: 1.8px; }
+      main { grid-template-columns: 1fr; gap: 16px; padding: 18px 0 22px; }
+      .intro { min-height: auto; gap: 0; padding: 16px 18px; border-radius: 20px; }
+      .hero-brand { display: none; }
+      .hero-copy { max-width: none; margin-top: 0; }
+      .hero-copy .eyebrow, .hero-copy p { display: none; }
+      .hero-copy h1 { max-width: 500px; margin: 0; font-size: clamp(25px, 6.5vw, 32px); }
+      .illustration, .feature-row { display: none; }
+      .welcome-card { padding: 18px; border-radius: 20px; }
+      .welcome-heading { font-size: 24px; }
+      .welcome-subtitle { margin-bottom: 12px; font-size: 11px; }
+      .role-list { gap: 7px; }
+      .role-option { min-height: 60px; padding: 8px 10px; }
+      .continue { min-height: 46px; margin-top: 12px; padding: 9px 14px; }
+      .demo-note { margin: 9px 0 11px; }
+      .privacy-links { margin-top: 11px; font-size: 9px; }
+      footer { display: none; }
+    }
+
+    @media (max-width: 390px) {
+      .page { padding: 0 11px; }
+      .intro { padding: 14px; }
+      .hero-copy h1 { max-width: 270px; font-size: 24px; }
+      .welcome-card { padding: 15px; }
+      .role-option { grid-template-columns: 36px minmax(0, 1fr) 20px; gap: 9px; }
+      .role-icon { width: 35px; height: 35px; }
+    }
+
+    @media (max-width: 300px) {
+      .page { padding: 0 8px; }
+      .topbar { gap: 7px; }
+      .brand { gap: 6px; }
+      .brand-mark { width: 30px; height: 30px; border-radius: 10px; }
+      .brand-title { font-size: 17px; }
+      .brand-subtitle { font-size: 7px; letter-spacing: 1px; }
+      .language { width: 79px; min-width: 79px; min-height: 36px; padding: 0 20px 0 7px; font-size: 9px; }
+      main { gap: 12px; }
+      .intro { padding: 15px; }
+      .hero-copy h1 { max-width: 190px; font-size: 22px; }
+      .welcome-card { padding: 14px; }
+      .role-option { grid-template-columns: 31px minmax(0, 1fr) 18px; gap: 7px; padding: 9px; }
+      .role-icon { width: 31px; height: 31px; }
+      .role-copy strong { font-size: 11px; }
+      .role-copy small { font-size: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand" aria-label="Bloom Maternity Care">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 26c-1.6-5.8-8.8-7-8.8-13.2 0-3.1 2.4-5.4 5.2-5.4 2.2 0 3.6 1.5 3.6 4.1 0-2.6 1.4-4.1 3.6-4.1 2.8 0 5.2 2.3 5.2 5.4C24.8 19 17.6 20.2 16 26Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 12v15M11.5 17.5 16 21l4.5-3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">bloom.</span>
+          <span class="brand-subtitle">Maternity care</span>
+        </span>
+      </div>
+      <label class="sr-only" for="language">Language</label>
+      <select class="language" id="language" aria-label="Choose language">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="brand-heading">
+        <div class="intro-top">
+          <div class="hero-brand" aria-hidden="true">
+            <span class="brand-mark">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 26c-1.6-5.8-8.8-7-8.8-13.2 0-3.1 2.4-5.4 5.2-5.4 2.2 0 3.6 1.5 3.6 4.1 0-2.6 1.4-4.1 3.6-4.1 2.8 0 5.2 2.3 5.2 5.4C24.8 19 17.6 20.2 16 26Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 12v15M11.5 17.5 16 21l4.5-3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>
+              <span class="brand-title">bloom.</span>
+              <span class="brand-subtitle">Maternity care</span>
+            </span>
+          </div>
+          <div class="hero-copy">
+            <div class="eyebrow">A thoughtful care companion</div>
+            <h1 id="brand-heading">Better information.<br>Safer care.</h1>
+            <p>A welcoming place to explore a maternal-care research prototype—designed around clear information, source context, and human oversight.</p>
+          </div>
+        </div>
+
+        <div class="illustration" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 82c-4-15-22-18-22-35 0-9 7-16 15-16 6 0 10 4 10 12 0-8 4-12 10-12 8 0 15 7 15 16 0 17-18 20-22 35Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M53 51c-2 12 6 17 10 24M35 64c8-1 13 3 17 11M52 51c-4-7-2-14 4-19 4-4 9-5 14-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M14 83c7-8 14-11 22-12M86 83c-7-8-14-11-22-12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M21 74c2 5 5 8 10 10M79 74c-2 5-5 8-10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="feature-row" aria-label="Design principles">
+          <div class="feature"><span class="feature-icon" aria-hidden="true">▤</span><strong>Source-aware information</strong></div>
+          <div class="feature"><span class="feature-icon" aria-hidden="true">文</span><strong>Language-conscious design</strong></div>
+          <div class="feature"><span class="feature-icon" aria-hidden="true">✓</span><strong>Human review and safety</strong></div>
+        </div>
+      </section>
+
+      <section class="welcome-card" aria-labelledby="welcome-title">
+        <div class="eyebrow">Welcome to Bloom</div>
+        <h2 class="welcome-heading" id="welcome-title">Choose a demo view</h2>
+        <p class="welcome-subtitle">Select a role to preview the concept. This does not sign you in or grant access.</p>
+
+        <div class="role-list" role="radiogroup" aria-label="Choose a demo role">
+          <button class="role-option" type="button" role="radio" aria-checked="true" data-role="mother">
+            <span class="role-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 21c-1.2-4.1-6.2-4.9-6.2-9.4 0-2.2 1.7-3.9 3.7-3.9 1.5 0 2.5 1.1 2.5 2.9 0-1.8 1-2.9 2.5-2.9 2 0 3.7 1.7 3.7 3.9 0 4.5-5 5.3-6.2 9.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10.6v10.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span class="role-copy"><strong>Expecting mother</strong><small>Pregnancy care journey preview</small></span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+
+          <button class="role-option" type="button" role="radio" aria-checked="false" data-role="worker">
+            <span class="role-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4.5" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 14h7M8.5 18h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span class="role-copy"><strong>Frontline worker</strong><small>Record and follow-up concept</small></span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+
+          <button class="role-option" type="button" role="radio" aria-checked="false" data-role="clinician">
+            <span class="role-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 3v5a5 5 0 0 0 10 0V3M5 3h4M15 3h4M12 13v3a4 4 0 0 0 8 0v-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="12" r="1.5" fill="currentColor"/></svg>
+            </span>
+            <span class="role-copy"><strong>Clinician</strong><small>Clinical review concept</small></span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <button class="continue" type="button" id="continue-button">
+          <span>Continue to demo</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <p class="selection-message" id="selection-message" aria-live="polite"></p>
+
+        <div class="demo-note">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 2h6M9 2v5l-5 8.5A1.7 1.7 0 0 0 5.5 18h9a1.7 1.7 0 0 0 1.5-2.5L11 7V2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Research prototype · Synthetic data only</span>
+        </div>
+
+        <div class="separator"></div>
+        <div class="privacy-links">
+          <a href="#privacy" id="privacy-link">Privacy information</a>
+          <span aria-hidden="true">·</span>
+          <a href="#about" id="about-link">About this prototype</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Bloom Clinical · welcome screen concept</span>
+      <span>No sign-in, patient data, or clinical service is connected.</span>
+    </footer>
+  </div>
+
+  <style>
+    .sr-only {
+      width: 1px;
+      height: 1px;
+      position: absolute;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+  </style>
+  <script>
+    const roleOptions = [...document.querySelectorAll(".role-option")];
+    let selectedRole = "mother";
+
+    function selectRole(option) {
+      selectedRole = option.dataset.role;
+      for (const roleOption of roleOptions) {
+        roleOption.setAttribute("aria-checked", String(roleOption === option));
+      }
+      document.getElementById("selection-message").textContent =
+        `${option.querySelector("strong").textContent} demo view selected. This is not a sign-in.`;
+    }
+
+    for (const option of roleOptions) {
+      option.addEventListener("click", () => selectRole(option));
+      option.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowRight" &&
+            event.key !== "ArrowUp" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const offset = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1;
+        const nextIndex = (roleOptions.indexOf(option) + offset + roleOptions.length) % roleOptions.length;
+        roleOptions[nextIndex].focus();
+        selectRole(roleOptions[nextIndex]);
+      });
+    }
+
+    document.getElementById("continue-button").addEventListener("click", () => {
+      const selected = roleOptions.find((option) => option.dataset.role === selectedRole);
+      document.getElementById("selection-message").textContent =
+        `${selected.querySelector("strong").textContent} view selected. Demo navigation is not connected in this preview.`;
+    });
+
+    for (const link of document.querySelectorAll(".privacy-links a")) {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        document.getElementById("selection-message").textContent =
+          "Informational links are visual placeholders in this design preview.";
+      });
+    }
+  </script>
+</body>
+</html>

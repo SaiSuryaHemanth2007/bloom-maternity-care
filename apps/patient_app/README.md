@@ -21,6 +21,8 @@ flutter analyze
 
 ## Demonstration flow
 
+- Start at the responsive welcome screen and select a synthetic demo role.
+- Continue to the demo; role selection is not sign-in or authorization.
 - Switch between Mother, Frontline worker, and Clinical professional demo roles.
 - Review the synthetic record `BLOOM-SYN-001`, inspect its source lines, and
   verify or flag extracted fields.
