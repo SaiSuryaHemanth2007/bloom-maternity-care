@@ -8,9 +8,14 @@ import '../../../shared/widgets/bloom_button.dart';
 import '../data/demo_workflow.dart';
 
 class BloomDemoScreen extends StatefulWidget {
-  const BloomDemoScreen({super.key, this.initialRole = BloomDemoRole.mother});
+  const BloomDemoScreen({
+    super.key,
+    this.initialRole = BloomDemoRole.mother,
+    this.initialLanguage = BloomDemoLanguage.english,
+  });
 
   final BloomDemoRole initialRole;
+  final BloomDemoLanguage initialLanguage;
 
   @override
   State<BloomDemoScreen> createState() => _BloomDemoScreenState();
@@ -18,7 +23,7 @@ class BloomDemoScreen extends StatefulWidget {
 
 class _BloomDemoScreenState extends State<BloomDemoScreen> {
   late BloomDemoRole _role;
-  BloomDemoLanguage _language = BloomDemoLanguage.english;
+  late BloomDemoLanguage _language;
   int _selectedIndex = 0;
   late List<DemoClinicalFact> _facts;
   String _reviewStatus = 'Pending · synthetic demo';
@@ -29,6 +34,7 @@ class _BloomDemoScreenState extends State<BloomDemoScreen> {
   void initState() {
     super.initState();
     _role = widget.initialRole;
+    _language = widget.initialLanguage;
     _facts = demoMaternalRecord.facts;
   }
 
