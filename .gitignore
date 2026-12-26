@@ -32,3 +32,15 @@ Thumbs.db
 *.db
 uploads/
 tmp/
+
+# Python local environments and generated artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
