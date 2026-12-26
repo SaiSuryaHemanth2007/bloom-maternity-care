@@ -183,7 +183,7 @@ P0 = mandatory or required safety/evaluation/competition dependency; P1 = desira
 
 | ID / priority / sprint | Owner / reviewer | Story and implementation steps | Dependencies / risk | Acceptance evidence | Initial status |
 |---|---|---|---|---|---|
-| BC-01 P0 / S0 | M1 / all | Baseline scope: read rules; retain SHA; verify permission and clarify follow-up; confirm roles and ADR decisions; capture approvals | Prior-work acceptance and follow-up rules not verified | Approved PRD/roadmap, scope log, source receipts, named owners | In progress — PO decisions recorded; review, permissions and S0 acceptance pending |
+| BC-01 P0 / S0 | M1 / all | Baseline scope: read rules; retain SHA; verify permission and clarify follow-up; confirm roles and ADR decisions; capture approvals | Prior-work acceptance and follow-up rules not verified | Approved PRD/roadmap, scope log, source receipts, named owners | In progress — PO decisions merged; Python exclusions merged; dependency candidate in review; runtime, permissions and S0 acceptance pending |
 | BC-02 P0 / S0 | M4 / M1 | Register each source and asset; record edition, provenance, full license, terms, organizer approval, redistribution, content reviewer; quarantine anything pending | Source rights, external AI caps, clinician review | Every ingested asset has affirmative permission and review record; unapproved stays out | Blocked |
 | BC-03 P0 / S0–S1 | M4 / M3 | Design schema/labels; author or generate approved synthetic cases; group duplicates/translations; independently label and adjudicate; freeze holdout hash; build regex/checklist/FAQ/keyword baselines | Approved synthetic data; clinician review for clinical labels | Versioned dev/test manifest, baseline runner, documented denominators, no tuning on hidden set | Blocked on permissions |
 | BC-04 P0 / S1 | M3 / M1 | Define OpenAPI contracts; create minimal API and migrations; assign synthetic users/roles; enforce server-side access; seed approved fixture | ADR-02, BC-03, no real account data | API tests incl. 401/403 and cross-user denial; restart persistence; docs | Planned |
@@ -292,7 +292,7 @@ Synthea generator (Apache 2.0 per organizer guide), team-created synthetic fixtu
 | ID | Deliverable | Owner | Due | Status |
 |---|---|---|---|---|
 | D-00 | Gate 1 proposal and prior prototype baseline | M1/M2 | Historical | Proposal read; repo SHA verified; runtime not retested |
-| D-01 | Project Master Plan / PRD draft / responsibility and backlog | M1 | 27 Dec | PO decisions recorded; documentation review and merge pending |
+| D-01 | Project Master Plan / PRD draft / responsibility and backlog | M1 | 27 Dec | PO decisions recorded and merged in PR #4; S0 acceptance pending |
 | D-02 | Data, permissions, source and reviewer register; evaluation protocol | M4/M1 | 27 Dec–3 Jan | Pending |
 | D-03 | Reproduced Flutter baseline + stack ADR, HLD, LLD, API/database contract | M2/M3/M1 | 3 Jan | Existing drafts; update after ADR |
 | D-04 | Working EvidenceTrace/MissingInfo component | M4/M3/M2 | 3–13 Jan | Planned |
@@ -370,6 +370,12 @@ M1 approved the following planning decisions in conversation. This dated record 
 - apps/api and infra contain README placeholders; legacy NestJS plan preserved. API contract remains draft. Python-specific Git exclusions and CI workflows are outstanding.
 - Get-Command psql and Get-Service -Name "*postgres*" returned no output; PostgreSQL availability is unconfirmed. No backend dependencies installed, database provisioned or external service connected.
 
+### Backend dependency preparation (26 December 2026 IST)
+
+- Main baseline verified at `b7cbedc9af780b6227e0dc19fe562e465a77eaee`: governance approval PR #4 and Python exclusions PR #5 merged. M1 reported local sync, isolated Python 3.12.10 virtual environment, pip 25.0.1, ignore rule and clean status. This supersedes the earlier outstanding exclusions note; CI is still outstanding.
+- M1 explicitly authorized the shared dependency configuration and PR only, not merge or deployment. M3 owns the candidate development baseline; M1/M4 review. See [dependency review and validation procedure](../../apps/api/DEPENDENCIES.md). Exact direct pins and transitive constraints are proposed using M1's prior dry run; not a verified installation, lock or security clearance. Release listings and selected Starlette advisory fixes checked. Python 3.12.10 lacks subsequent security fixes; approve a currently patched 3.12 runtime before installation, then audit, verify imports and dependency consistency, and validate Linux CI. No AI SDK, PostgreSQL provisioning, API/schema change or application implementation.
+- Candidate configuration review is tracked on `chore/bc-01-backend-dependencies`. Team review and PO merge approval pending; no automatic phase transition.
+
 ### S0 status and next action
 
-BC-01 in progress. Review this documentation PR; confirm team capacity, detailed ADRs, permissions, clinical/bilingual reviewers, Python runtime and database setup, CI/security baseline and S0 acceptance before S1. BC-04 remains planned. No clinical, deployment, permission or implementation completion is claimed. AI-assisted documentation must be reviewed and understood by the team.
+BC-01 in progress. Review the dependency PR; M3 proposes a patched runtime/runner and records package/license/audit and cross-platform verification before accepting the dependency baseline. Confirm team capacity, detailed ADRs, permissions, clinical/bilingual reviewers, database setup and CI/security baseline; obtain M1's S0 acceptance before S1. BC-04 remains planned. No clinical, deployment, permission or implementation completion is claimed. AI-assisted documentation must be reviewed and understood by the team.
