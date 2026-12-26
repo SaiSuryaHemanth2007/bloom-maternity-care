@@ -1,10 +1,10 @@
 # Bloom Care | MediQuest development governance
 
-**Version:** 0.1 · **Baseline date:** 25 December 2026 (IST) · **Status:** Planning baseline, Product Owner approval pending  
+**Version:** 0.2 · **Baseline date:** 25 December 2026 (IST) · **Status:** PO decisions recorded 26 December; S0 acceptance pending  
 **Competition:** MediQuest AI 2027 — MomSafe · **Institution:** Dhanekula Institute of Engineering and Technology (DIET)  
 **Repository baseline:** `516ddfb54e05248aa0d995b28025a48d8f25b153`
 
-This is the proposed shared engineering workspace for all four team members and their AI assistants. It preserves the original Flutter prototype and every pre-existing file. The previous broader concept documents in [docs](../README.md) remain unchanged; the documents below describe the **competition-scoped plan**, not a replacement application implementation. No technology decision is silently finalized.
+This is the proposed shared engineering workspace for all four team members and their AI assistants. It preserves the original Flutter prototype and every pre-existing file. The previous broader concept documents in [docs](../README.md) remain unchanged; the documents below describe the **competition-scoped plan**, not a replacement application implementation. Approved stack: Flutter, FastAPI and PostgreSQL; detailed ADRs and provider decisions remain pending.
 
 ## Start here
 
@@ -12,7 +12,7 @@ This is the proposed shared engineering workspace for all four team members and 
 |---|---|
 | [Repository AI instructions](../../AGENTS.md) | Read before every AI-assisted task |
 | [Contribution process](../../CONTRIBUTING.md) | Issues, branches, PRs, verification and review |
-| [Master plan and delivery register](MASTER_PLAN.md) | Canonical proposed scope, roles, roadmap, backlog, risk, approval and status records |
+| [Master plan and delivery register](MASTER_PLAN.md) | Canonical scope, roles, roadmap, backlog, risk, approval and status records |
 | [Team playbook](TEAM_PLAYBOOK.md) | Role-specific prompts, coordination and handover |
 | [SRS](SRS.md) | Functional and nonfunctional requirements draft |
 | [High-level design](HLD.md) | Module boundaries and candidate architecture |
@@ -38,7 +38,7 @@ Update the relevant master register section rather than creating multiple live c
 | Risks and permissions | [§10](MASTER_PLAN.md#10-risk-and-permission-register) |
 | Deliverables and change control | [§11](MASTER_PLAN.md#11-deliverable-tracker-and-change-control) |
 | Approval decisions | [§12](MASTER_PLAN.md#12-decisions-requiring-product-owner-approval) |
-| Session status and next actions | [§13](MASTER_PLAN.md#13-session-closeout--25-december-2026) |
+| Session status and next actions | [§14](MASTER_PLAN.md#14-decision-and-evidence-update--26-december-2026-ist) (historical closeout: §13) |
 
 ## Implementation milestones
 
@@ -52,7 +52,7 @@ Update the relevant master register section rather than creating multiple live c
 | 21–25 Jan | S5 — test and freeze |
 | 26–31 Jan | S6 — package, demo and final submission |
 
-These match the planning baseline; later changes require an approved decision record. No implementation, test result, clinical review, approval, merge, deployment or final submission is created by this documentation.
+These match the planning baseline; later changes require an approved decision record. See §14 for recorded PO decisions and reported local test evidence. Documentation alone does not establish implementation, clinical review, merge, deployment or final submission.
 
 ## Public-repository boundary
 
