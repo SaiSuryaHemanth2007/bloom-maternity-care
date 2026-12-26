@@ -1,6 +1,8 @@
 # Contributing to Bloom Care
 
-Read [AGENTS.md](AGENTS.md) and [the governance index](docs/governance/README.md) first. These proposed operating rules preserve the existing codebase; they do not configure GitHub settings or authorize new product scope.
+Read [AGENTS.md](AGENTS.md) and [the governance index](docs/governance/README.md) first. These PO-approved operating rules (A-07) preserve the existing codebase; they do not configure GitHub settings or authorize new product scope.
+
+See [the dated decision record](docs/governance/MASTER_PLAN.md#14-decision-and-evidence-update--26-december-2026-ist) for approved scope and stack. S0 acceptance, CI enforcement and external permissions remain pending.
 
 ## Workflow
 
