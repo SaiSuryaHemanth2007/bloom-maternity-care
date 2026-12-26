@@ -4,12 +4,12 @@
 **Team:** Bloom Care · Dhanekula Institute of Engineering and Technology (DIET)  
 **Competition:** MediQuest AI 2027 · MomSafe  
 **Baseline date:** 25 December 2026 (IST)  
-**Document version:** 0.1 · Planning baseline — Product Owner approval pending  
+**Document version:** 0.2 · Product Owner decisions recorded 26 December 2026 — S0 acceptance pending  
 **Owner:** Sai Surya Hemanth Sanapathi (Team Lead / Product Owner)  
 **Repository:** https://github.com/SaiSuryaHemanth2007/bloom-maternity-care  
 **Historical prototype baseline verified at planning review:** main / 516ddfb54e05248aa0d995b28025a48d8f25b153 (6 December 2026)
 
-This editable register is the proposed single source of truth. Update the relevant row, evidence link, owner and date at each review rather than creating competing versions. This public-safe copy is proposed on a documentation-only branch for review; Product Owner approval is still pending. The private source is retained separately. Use the approved repository register after acceptance. Do not put signed letters, interview identifiers beyond approved attribution, private contact details, restricted datasets or credentials in the public repository.
+This editable register is the Product Owner-approved single source of truth (A-07, 26 December 2026). Update the relevant row, evidence link, owner and date at each review rather than creating competing versions. This public-safe update records the Product Owner decisions; peer review and merge remain required. The private source is retained separately. Use the approved repository register after acceptance. Do not put signed letters, interview identifiers beyond approved attribution, private contact details, restricted datasets or credentials in the public repository.
 
 ---
 
@@ -166,9 +166,9 @@ No assignment of clinician authority to students. Clinical and bilingual reviewe
 | ADR | Decision under consideration | Rationale / validation | Status |
 |---|---|---|---|
 | ADR-01 | Preserve Flutter and existing Bloom Clinical design; use existing adaptive screens for all three synthetic roles | Avoid a second frontend unless essential; test role boundaries server-side | Awaiting M1 |
-| ADR-02 | FastAPI modular monolith + PostgreSQL, narrowly scoped retrieval index (pgvector only if needed) | Align Gate 1 and Python AI; existing HLD/LLD instead list NestJS/Next.js starter; reconcile after stack spike | Awaiting M1/M3 |
+| ADR-02 | FastAPI modular monolith + PostgreSQL, narrowly scoped retrieval index (pgvector only if needed) | Align Gate 1 and Python AI; existing HLD/LLD instead list NestJS/Next.js starter; reconcile after stack spike | Stack approved in A-03; detailed ADR and runtime verification pending M1/M3 |
 | ADR-03 | Model provider behind server adapter; exact model TBD; provisional Gate 1 named Gemini 3.5 Flash-Lite | Confirm current availability/terms, quota, cost, organizer authorization, test quality on approved synthetic dev set; no arbitrary model lock-in | Blocked on provider approval |
-| ADR-04 | English and Telugu minimum; Hindi stretch subject to validated translations | Orientation explicitly calls for English/local-language bidirectional Q&A; prior proposal EN/TE/HI | Awaiting M1 |
+| ADR-04 | English and Telugu minimum; Hindi stretch subject to validated translations | Orientation explicitly calls for English/local-language bidirectional Q&A; prior proposal EN/TE/HI | Approved A-04; reviewer availability pending |
 | ADR-05 | Supplied stage/weather fixtures, not real geolocation/weather service | Core challenge explicitly accepts supplied context; avoid extra provider, privacy, reliability burden | Awaiting M1 |
 | ADR-06 | Local reproducible demo first; no public release or remote service until approval | Judges need run/view access; use secure authorized environment and synthetic data | Awaiting M1 |
 | ADR-07 | Versioned synthetic dataset and permissions register; approved content versioned separately; no real data | Competition-specific restrictions narrower than general future de-identification possibilities | Approval pending |
@@ -183,7 +183,7 @@ P0 = mandatory or required safety/evaluation/competition dependency; P1 = desira
 
 | ID / priority / sprint | Owner / reviewer | Story and implementation steps | Dependencies / risk | Acceptance evidence | Initial status |
 |---|---|---|---|---|---|
-| BC-01 P0 / S0 | M1 / all | Baseline scope: read rules; retain SHA; verify permission and clarify follow-up; confirm roles and ADR decisions; capture approvals | Prior-work acceptance and follow-up rules not verified | Approved PRD/roadmap, scope log, source receipts, named owners | Ready for approval |
+| BC-01 P0 / S0 | M1 / all | Baseline scope: read rules; retain SHA; verify permission and clarify follow-up; confirm roles and ADR decisions; capture approvals | Prior-work acceptance and follow-up rules not verified | Approved PRD/roadmap, scope log, source receipts, named owners | In progress — PO decisions recorded; review, permissions and S0 acceptance pending |
 | BC-02 P0 / S0 | M4 / M1 | Register each source and asset; record edition, provenance, full license, terms, organizer approval, redistribution, content reviewer; quarantine anything pending | Source rights, external AI caps, clinician review | Every ingested asset has affirmative permission and review record; unapproved stays out | Blocked |
 | BC-03 P0 / S0–S1 | M4 / M3 | Design schema/labels; author or generate approved synthetic cases; group duplicates/translations; independently label and adjudicate; freeze holdout hash; build regex/checklist/FAQ/keyword baselines | Approved synthetic data; clinician review for clinical labels | Versioned dev/test manifest, baseline runner, documented denominators, no tuning on hidden set | Blocked on permissions |
 | BC-04 P0 / S1 | M3 / M1 | Define OpenAPI contracts; create minimal API and migrations; assign synthetic users/roles; enforce server-side access; seed approved fixture | ADR-02, BC-03, no real account data | API tests incl. 401/403 and cross-user denial; restart persistence; docs | Planned |
@@ -251,7 +251,7 @@ Proposed counts from Gate 1: 100 synthetic records + 200 questions, 70/15/15 gro
 
 | Test ID | Suite / owner | Status / actual evidence |
 |---|---|---|
-| T-00 | Historical Flutter tests / M2 | Gate 1 reports 18 passing + analysis clean; test sources inspected, not rerun; no current runtime results |
+| T-00 | Historical Flutter tests / M2 | 26 Dec local reproduction reported: flutter analyze clean; flutter test 18 passed; flutter build web succeeded. Device verification pending. |
 | T-01 | Source span/schema and missing/conflict checks / M4, M3 | Planned |
 | T-02 | Auth/authorization, persistence, review state and API errors / M3 | Planned |
 | T-03 | EN/TE input/output, citation, abstention, translation / M4 + reviewers | Blocked on review/permissions |
@@ -292,7 +292,7 @@ Synthea generator (Apache 2.0 per organizer guide), team-created synthetic fixtu
 | ID | Deliverable | Owner | Due | Status |
 |---|---|---|---|---|
 | D-00 | Gate 1 proposal and prior prototype baseline | M1/M2 | Historical | Proposal read; repo SHA verified; runtime not retested |
-| D-01 | Project Master Plan / PRD draft / responsibility and backlog | M1 | 27 Dec | Draft prepared, PO approval pending |
+| D-01 | Project Master Plan / PRD draft / responsibility and backlog | M1 | 27 Dec | PO decisions recorded; documentation review and merge pending |
 | D-02 | Data, permissions, source and reviewer register; evaluation protocol | M4/M1 | 27 Dec–3 Jan | Pending |
 | D-03 | Reproduced Flutter baseline + stack ADR, HLD, LLD, API/database contract | M2/M3/M1 | 3 Jan | Existing drafts; update after ADR |
 | D-04 | Working EvidenceTrace/MissingInfo component | M4/M3/M2 | 3–13 Jan | Planned |
@@ -346,3 +346,30 @@ If component unfinished, label it and show observed functionality only. Presenta
 
 
 **Public repository handover:** The dated scope, responsibilities, priorities, sprint dates, gates, targets and constraints above are retained. Named stakeholder details and private evidence are excluded; student work streams use M1–M4/first names. This is a proposed governance publication only, not approval of S0 execution or any clinical or software implementation. The existing prototype and legacy documents are preserved.
+
+## 14. Decision and evidence update — 26 December 2026 (IST)
+
+M1 approved the following planning decisions in conversation. This dated record supersedes conflicting pending-approval wording in the historical 25 December closeout; it does not grant phase entry, clinical approval or external authorization.
+
+| ID | Approved decision | Outstanding conditions |
+|---|---|---|
+| A-01 | Four mandatory MomSafe capabilities; optional wellness deferred | S0 acceptance and delivery evidence |
+| A-02 | Existing four-member responsibility structure | Individual availability and 74h/week capacity confirmation |
+| A-03 | Flutter, FastAPI and PostgreSQL | Detailed ADRs, runtime tests, provider and hosting selection |
+| A-04 | English and Telugu first | Hindi conditional on qualified reviewer and capacity; bilingual review pending |
+| A-05 | Approved synthetic data only; qualified clinical and bilingual review required | Actual asset permissions, reviewer appointments and review results pending |
+| A-06 | Obtain and verify organizer and stakeholder permissions | Prior-work clarification, PHC written evidence, future visit permissions and organizer follow-up remain pending |
+| A-07 | Master plan as SSOT; feature branches, PR review, CI and controlled merges | CI configuration, repository enforcement and explicit major merge approval pending |
+
+### Technical evidence (local terminal results supplied by M1)
+
+- Baseline main: 1a075d1 (PR #3), clean and synchronized before branch creation.
+- Flutter: `flutter pub get` succeeded; `flutter analyze` no issues; `flutter test` all 18 passed; `flutter build web` succeeded. No new device or clinical validation claimed.
+- Python 3.13.16 ARM64 and pip verified; binary-only pip dry run failed because no matching psycopg-binary distribution was found.
+- Python 3.12.10 x64 and pip 26.3 verified; binary-only dry run resolved FastAPI 0.168.5, Uvicorn 0.58.0, SQLAlchemy 2.1.10, psycopg[binary] 3.3.11, Alembic 1.20.1, pydantic-settings 2.16.4, pytest 9.2.0 and HTTPX 0.29.0. These are candidate versions, not installed or runtime-tested. Python 3.12 x64 is the recommended local candidate pending M3 review, supported patch/security assessment and runtime verification.
+- apps/api and infra contain README placeholders; legacy NestJS plan preserved. API contract remains draft. Python-specific Git exclusions and CI workflows are outstanding.
+- Get-Command psql and Get-Service -Name "*postgres*" returned no output; PostgreSQL availability is unconfirmed. No backend dependencies installed, database provisioned or external service connected.
+
+### S0 status and next action
+
+BC-01 in progress. Review this documentation PR; confirm team capacity, detailed ADRs, permissions, clinical/bilingual reviewers, Python runtime and database setup, CI/security baseline and S0 acceptance before S1. BC-04 remains planned. No clinical, deployment, permission or implementation completion is claimed. AI-assisted documentation must be reviewed and understood by the team.

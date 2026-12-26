@@ -1,6 +1,6 @@
 # Bloom Care — shared contributor and AI instructions
 
-**Scope:** Entire repository. **Project:** MediQuest AI 2027 / MomSafe. **Owner:** Team Lead (M1), Sai Surya Hemanth Sanapathi. **Baseline:** 25 Dec 2026, v0.1 (planning approval pending).
+**Scope:** Entire repository. **Project:** MediQuest AI 2027 / MomSafe. **Owner:** Team Lead (M1), Sai Surya Hemanth Sanapathi. **Baseline:** 25 Dec 2026, v0.2 (PO decisions recorded 26 Dec; S0 acceptance pending).
 
 ## Read before working
 
@@ -11,8 +11,8 @@
 ## Decision and change authority
 
 - The competition rules and safety boundaries override feature requests. The Product Owner approves scope, technical decisions, phase entry, major merges and deployment; clinical and bilingual approval cannot be substituted by the Product Owner or an AI.
-- [MASTER_PLAN.md](docs/governance/MASTER_PLAN.md) is the proposed canonical planning/status register. Once accepted, amend its relevant row through a reviewed PR; do not maintain contradictory copies. The original Gate 1 proposal and existing source are historical evidence, not permission to expand scope.
-- Flutter remains the mobile technology. FastAPI/PostgreSQL, a shared Flutter role experience, model, retrieval/translation providers and hosting remain proposals until their ADRs are approved. Do not choose a second stack, alter UI style or add features independently. The existing NestJS/Next.js design and files remain untouched.
+- [MASTER_PLAN.md](docs/governance/MASTER_PLAN.md) is the approved canonical planning/status register. Amend its relevant row through a reviewed PR; do not maintain contradictory copies. The original Gate 1 proposal and existing source are historical evidence, not permission to expand scope.
+- Flutter, FastAPI and PostgreSQL are approved in A-03. Detailed ADRs, shared role experience, model, retrieval/translation providers and hosting remain subject to review and approval. Python 3.12 x64 is a local candidate, not a runtime-verified dependency baseline. Do not choose a second stack, alter UI style or add features independently. The existing NestJS/Next.js design and files remain untouched.
 - Requirements and engineering drafts are in [the index](docs/governance/README.md). If there is a conflict between a draft, code, API, schema, backlog or prior chat, record it as a change proposal; do not silently resolve it.
 - No new work is marked complete just because a screen, mock, generated file or design exists.
 
